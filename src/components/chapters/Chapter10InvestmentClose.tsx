@@ -4,7 +4,6 @@ import {
   Calendar,
   Check,
   ChevronDown,
-  Copy,
   Download,
   ExternalLink,
   Mail,
@@ -52,7 +51,6 @@ export const Chapter10InvestmentClose: React.FC<Chapter10InvestmentCloseProps> =
   );
   const [ticketPrinted, setTicketPrinted] = useState(false);
   const [bellRungCount, setBellRungCount] = useState(0);
-  const [copied, setCopied] = useState(false);
   const [copiedEmailField, setCopiedEmailField] = useState<'address' | 'body' | null>(null);
   const [downloadingPdf, setDownloadingPdf] = useState(false);
   const [pdfDownloaded, setPdfDownloaded] = useState(false);
@@ -126,12 +124,7 @@ export const Chapter10InvestmentClose: React.FC<Chapter10InvestmentCloseProps> =
     soundManager.playReceiptTick();
     soundManager.playConfirm();
     setPrintModalOpen(true);
-    try {
-      window.print();
-    } catch {
-      // Sandboxed iframe print handled cleanly by modal
-    }
-    trackProposalEvent({ type: 'contact_click', action: 'print_summary' });
+    trackProposalEvent({ type: 'contact_click', action: 'open_summary_preview' });
   };
 
   const copyTextSafe = async (text: string) => {
@@ -147,14 +140,6 @@ export const Chapter10InvestmentClose: React.FC<Chapter10InvestmentCloseProps> =
       document.execCommand('copy');
       document.body.removeChild(textarea);
     }
-  };
-
-  const handleCopySummary = async () => {
-    soundManager.playConfirm();
-    await copyTextSafe(summaryText);
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 2600);
-    trackProposalEvent({ type: 'contact_click', action: 'copy_summary' });
   };
 
   const conciseEmailSubject = `${config.clientName} x ${config.agency.name} · Priority Growth Retainer (${formatPkr(baseRetainerPkr)}/mo)`;
@@ -518,7 +503,7 @@ export const Chapter10InvestmentClose: React.FC<Chapter10InvestmentCloseProps> =
                 className="px-5 min-h-[48px] bg-[#FFCA28] text-[#121212] font-bold text-sm uppercase tracking-[0.06em] hover:bg-[#FF9F1C] transition-colors flex items-center justify-center gap-2.5 cursor-pointer"
               >
                 <MessageSquare className="w-4 h-4 shrink-0" />
-                <span>Lock Month 1 Growth Plan</span>
+                <span>Lock Growth Plan</span>
               </MagneticButton>
 
               <a
@@ -557,25 +542,7 @@ export const Chapter10InvestmentClose: React.FC<Chapter10InvestmentCloseProps> =
               </a>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <button
-                type="button"
-                onClick={handleCopySummary}
-                className="px-4 min-h-[48px] bg-[#1A1A1A] border border-[#F0EDE5]/25 text-[#F0EDE5] font-mono text-xs uppercase tracking-[0.1em] hover:border-[#FFCA28] hover:text-[#FFCA28] transition-colors flex items-center justify-center gap-2 cursor-pointer"
-              >
-                {copied ? (
-                  <>
-                    <Check className="w-4 h-4 text-[#4ade80]" />
-                    <span>Summary Copied</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-4 h-4" />
-                    <span>Copy Summary</span>
-                  </>
-                )}
-              </button>
-
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <button
                 type="button"
                 onClick={handlePrintSummary}
@@ -609,15 +576,15 @@ export const Chapter10InvestmentClose: React.FC<Chapter10InvestmentCloseProps> =
               {pdfDownloaded ? (
                 <>
                   <Check className="w-4 h-4 text-[#4ade80]" />
-                  <span>Branded Proposal Downloaded (.PDF)</span>
+                  <span>Full Proposal Downloaded</span>
                 </>
               ) : (
                 <>
                   <Download className="w-4 h-4 shrink-0" />
                   <span>
                     {downloadingPdf
-                      ? 'Generating Branded Proposal (.PDF)...'
-                      : 'Download Full Proposal (.PDF with Hyperlinks)'}
+                      ? 'Generating Full Proposal...'
+                      : 'Download Full Proposal'}
                   </span>
                 </>
               )}
@@ -759,15 +726,15 @@ export const Chapter10InvestmentClose: React.FC<Chapter10InvestmentCloseProps> =
           onClick={(e) => {
             if (e.target === e.currentTarget) setEmailModalOpen(false);
           }}
-          className="fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4 no-print"
+          className="fixed inset-0 z-[70] bg-black/85 flex items-center justify-center p-4 pt-20 pb-6 no-print"
         >
-          <div className="max-w-xl w-full bg-[#141414] text-[#F0EDE5] border-2 border-[#FFCA28] p-5 sm:p-7 space-y-5 max-h-[90dvh] overflow-y-auto">
-            <div className="flex items-start justify-between gap-3 border-b border-[#F0EDE5]/15 pb-4">
+          <div className="max-w-xl w-full bg-[#141414] text-[#F0EDE5] border-2 border-[#FFCA28] p-4 sm:p-6 space-y-3.5 max-h-[calc(100dvh-6.5rem)] overflow-y-auto">
+            <div className="flex items-start justify-between gap-3 border-b border-[#F0EDE5]/15 pb-3">
               <div>
                 <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#FFCA28]">
                   Direct Email Inquiry · {config.agency.name}
                 </p>
-                <h4 className="font-display text-3xl text-[#FFF4DE] mt-1">
+                <h4 className="font-display text-2xl sm:text-3xl text-[#FFF4DE] mt-0.5">
                   SEND TO {config.agency.email.toUpperCase()}
                 </h4>
               </div>
@@ -775,14 +742,14 @@ export const Chapter10InvestmentClose: React.FC<Chapter10InvestmentCloseProps> =
                 type="button"
                 aria-label="Close email dialog"
                 onClick={() => setEmailModalOpen(false)}
-                className="w-10 h-10 flex items-center justify-center border border-[#F0EDE5]/25 hover:border-[#FFCA28] cursor-pointer shrink-0"
+                className="w-9 h-9 flex items-center justify-center border border-[#F0EDE5]/25 hover:border-[#FFCA28] cursor-pointer shrink-0"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="space-y-3 text-xs">
-              <div className="p-3 bg-[#1C1C1C] border border-[#F0EDE5]/15 flex flex-wrap items-center justify-between gap-2">
+            <div className="space-y-2.5 text-xs">
+              <div className="p-2.5 bg-[#1C1C1C] border border-[#F0EDE5]/15 flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <span className="font-mono text-[10px] uppercase text-[#FFCA28] block">To</span>
                   <span className="font-mono text-sm text-[#FFF4DE]">{config.agency.email}</span>
@@ -800,14 +767,14 @@ export const Chapter10InvestmentClose: React.FC<Chapter10InvestmentCloseProps> =
                 </button>
               </div>
 
-              <div className="p-3 bg-[#1C1C1C] border border-[#F0EDE5]/15">
+              <div className="p-2.5 bg-[#1C1C1C] border border-[#F0EDE5]/15">
                 <span className="font-mono text-[10px] uppercase text-[#FFCA28] block mb-1">
                   Subject
                 </span>
                 <p className="text-[#FFF4DE] font-medium">{conciseEmailSubject}</p>
               </div>
 
-              <div className="p-3 bg-[#1C1C1C] border border-[#F0EDE5]/15">
+              <div className="p-2.5 bg-[#1C1C1C] border border-[#F0EDE5]/15">
                 <div className="flex items-center justify-between gap-2 mb-1.5">
                   <span className="font-mono text-[10px] uppercase text-[#FFCA28]">
                     Pre Filled Message
@@ -824,29 +791,21 @@ export const Chapter10InvestmentClose: React.FC<Chapter10InvestmentCloseProps> =
                     {copiedEmailField === 'body' ? 'Message Copied!' : 'Copy Message'}
                   </button>
                 </div>
-                <pre className="whitespace-pre-wrap font-mono text-[11px] text-[#F0EDE5]/85 leading-relaxed">
+                <pre className="whitespace-pre-wrap font-mono text-[11px] text-[#F0EDE5]/85 leading-relaxed max-h-[26dvh] overflow-y-auto">
                   {conciseEmailBody}
                 </pre>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <div className="pt-1">
               <a
                 href={gmailComposeHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-4 min-h-[46px] bg-[#FFCA28] text-[#121212] font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#FF9F1C] flex items-center justify-center gap-2 text-center"
+                className="w-full px-4 min-h-[48px] bg-[#FFCA28] text-[#121212] font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#FF9F1C] flex items-center justify-center gap-2 text-center"
               >
                 <ExternalLink className="w-4 h-4 shrink-0" />
                 <span>Open in Gmail Web</span>
-              </a>
-
-              <a
-                href={mailtoHref}
-                className="px-4 min-h-[46px] bg-[#004643] text-[#F0EDE5] font-mono text-xs uppercase tracking-wider hover:bg-[#005a56] flex items-center justify-center gap-2 text-center"
-              >
-                <Mail className="w-4 h-4 text-[#FFCA28] shrink-0" />
-                <span>Open Mail App</span>
               </a>
             </div>
           </div>
@@ -862,13 +821,13 @@ export const Chapter10InvestmentClose: React.FC<Chapter10InvestmentCloseProps> =
           onClick={(e) => {
             if (e.target === e.currentTarget) setPrintModalOpen(false);
           }}
-          className="fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4 no-print"
+          className="fixed inset-0 z-[70] bg-black/85 flex items-center justify-center p-4 pt-20 pb-6 no-print"
         >
-          <div className="max-w-2xl w-full bg-[#F0EDE5] text-[#121212] border-2 border-[#121212] p-5 sm:p-8 space-y-5 max-h-[90dvh] overflow-y-auto">
+          <div className="max-w-2xl w-full bg-[#F0EDE5] text-[#121212] border-2 border-[#121212] p-5 sm:p-8 space-y-5 max-h-[calc(100dvh-6.5rem)] overflow-y-auto">
             <div className="flex items-start justify-between gap-3 border-b-2 border-[#121212] pb-4">
               <div>
                 <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#004643] font-bold">
-                  {config.agency.name} × {config.clientName} · Printable Summary
+                  {config.agency.name} × {config.clientName} · Executive Summary
                 </p>
                 <h4 className="font-display text-3xl text-[#121212] mt-1">
                   {config.proposalName.toUpperCase()} ({formatPkr(baseRetainerPkr)} / MO)
@@ -876,7 +835,7 @@ export const Chapter10InvestmentClose: React.FC<Chapter10InvestmentCloseProps> =
               </div>
               <button
                 type="button"
-                aria-label="Close print preview"
+                aria-label="Close summary preview"
                 onClick={() => setPrintModalOpen(false)}
                 className="w-10 h-10 flex items-center justify-center border border-[#121212]/30 hover:bg-[#121212] hover:text-[#FFCA28] cursor-pointer shrink-0"
               >
@@ -884,33 +843,25 @@ export const Chapter10InvestmentClose: React.FC<Chapter10InvestmentCloseProps> =
               </button>
             </div>
 
-            <pre className="whitespace-pre-wrap font-mono text-xs bg-white border border-[#121212]/20 p-4 leading-relaxed max-h-[45vh] overflow-y-auto">
+            <pre className="whitespace-pre-wrap font-mono text-xs bg-white border border-[#121212]/20 p-4 leading-relaxed max-h-[48vh] overflow-y-auto">
               {summaryText}
             </pre>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <button
-                type="button"
-                onClick={() => {
-                  try {
-                    window.print();
-                  } catch {
-                    // ignore
-                  }
-                }}
-                className="px-4 min-h-[46px] bg-[#121212] text-[#FFCA28] font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#222] flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <Printer className="w-4 h-4" />
-                <span>Print Page</span>
-              </button>
-
+            <div>
               <button
                 type="button"
                 onClick={handleDownloadPdf}
-                className="px-4 min-h-[46px] bg-[#004643] text-[#F0EDE5] font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#005a56] flex items-center justify-center gap-2 cursor-pointer"
+                disabled={downloadingPdf}
+                className="w-full px-5 min-h-[48px] bg-[#004643] text-[#F0EDE5] font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#005a56] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
               >
                 <Download className="w-4 h-4 text-[#FFCA28]" />
-                <span>Download Branded PDF</span>
+                <span>
+                  {downloadingPdf
+                    ? 'Generating Branded PDF...'
+                    : pdfDownloaded
+                      ? 'Branded PDF Downloaded'
+                      : 'Download Branded PDF'}
+                </span>
               </button>
             </div>
           </div>

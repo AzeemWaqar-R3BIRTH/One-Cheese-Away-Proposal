@@ -56,6 +56,7 @@ test('proposal config has 8 chapters, 4 direct Karachi rivals without Delizia, u
   assert.equal(names.includes('Delizia'), false, 'Delizia must be removed from competitors');
   assert.equal(ONE_CHEESE_AWAY_CONFIG.agency.phone, '+923102908090');
   assert.equal(ONE_CHEESE_AWAY_CONFIG.agency.whatsappUrl, 'https://wa.me/923102908090');
+  assert.ok(ONE_CHEESE_AWAY_CONFIG.storeProfile.googleMapsReviewUrl.includes('One+Cheese+Away'));
   assert.equal(ONE_CHEESE_AWAY_CONFIG.clientLogoUrl.includes('aistudio'), false);
   assert.equal(ONE_CHEESE_AWAY_CONFIG.commercial.baseRetainerPkr, 350000);
 

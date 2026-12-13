@@ -3,12 +3,16 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import {
   createContactShadowDisc,
-  createPlaceholderQrTexture,
+  createLiveQrTexture,
   createStudioRig,
   isWebGLAvailable,
 } from './studioSetup';
 
-export const ReviewTableScene: React.FC = () => {
+interface ReviewTableSceneProps {
+  reviewUrl: string;
+}
+
+export const ReviewTableScene: React.FC<ReviewTableSceneProps> = ({ reviewUrl }) => {
   const mountRef = useRef<HTMLDivElement | null>(null);
   const [webglSupported, setWebglSupported] = useState(true);
 
@@ -73,70 +77,6 @@ export const ReviewTableScene: React.FC = () => {
     baseBlock.castShadow = !isSoftwareGl;
     cardGroup.add(baseBlock);
 
-    // Card face canvas texture
-    const maxAniso = renderer.capabilities.getMaxAnisotropy();
-    const qrTex = createPlaceholderQrTexture(maxAniso);
-
-    const faceCanvas = document.createElement('canvas');
-    faceCanvas.width = 512;
-    faceCanvas.height = 680;
-    const ctx = faceCanvas.getContext('2d')!;
-    ctx.fillStyle = '#121212';
-    ctx.fillRect(0, 0, 512, 680);
-    ctx.fillStyle = '#FFCA28';
-    ctx.fillRect(0, 0, 512, 130);
-    ctx.fillStyle = '#121212';
-    ctx.font = '900 32px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('ONE CHEESE AWAY', 256, 62);
-    ctx.font = 'bold 18px monospace';
-    ctx.fillText('HOW WAS YOUR BITE TODAY?', 256, 102);
-
-    ctx.fillStyle = '#FFF4DE';
-    ctx.font = 'bold 26px sans-serif';
-    ctx.fillText('SHARE AN HONEST', 256, 195);
-    ctx.fillText('GOOGLE REVIEW', 256, 232);
-
-    ctx.fillStyle = '#FFF4DE';
-    ctx.fillRect(126, 268, 260, 260);
-    ctx.fillStyle = '#FFCA28';
-    ctx.font = 'bold 16px monospace';
-    ctx.fillText('PLACEHOLDER QR · SCAN WHEN LIVE', 256, 568);
-    ctx.fillStyle = '#9E9A90';
-    ctx.font = '14px sans-serif';
-    ctx.fillText('Maskan, Gulshan e Iqbal · Karachi', 256, 610);
-
-    const faceTex = new THREE.CanvasTexture(faceCanvas);
-    faceTex.colorSpace = THREE.SRGBColorSpace;
-    faceTex.anisotropy = maxAniso;
-
-    const cardBody = new THREE.Mesh(
-      new THREE.BoxGeometry(0.96, 1.24, 0.04),
-      new THREE.MeshPhysicalMaterial({
-        color: 0xffffff,
-        map: faceTex,
-        roughness: 0.25,
-        clearcoat: 0.7,
-      }),
-    );
-    cardBody.position.set(0, 0.68, -0.02);
-    cardBody.rotation.x = -0.14;
-    cardBody.castShadow = !isSoftwareGl;
-    cardGroup.add(cardBody);
-
-    // QR overlay plane slightly offset forward to prevent Z-fighting
-    const qrPlane = new THREE.Mesh(
-      new THREE.PlaneGeometry(0.42, 0.42),
-      new THREE.MeshStandardMaterial({
-        color: 0xffffff,
-        map: qrTex,
-        roughness: 0.4,
-      }),
-    );
-    qrPlane.position.set(0, 0.58, 0.015);
-    qrPlane.rotation.x = -0.14;
-    cardGroup.add(qrPlane);
-
     let frameId = 0;
     let renderBusy = false;
     let renderDirty = false;
@@ -160,6 +100,70 @@ export const ReviewTableScene: React.FC = () => {
       });
     };
 
+    // Live Google Maps Review QR code texture
+    const maxAniso = renderer.capabilities.getMaxAnisotropy();
+    const qrTex = createLiveQrTexture(reviewUrl, maxAniso, requestRender);
+
+    const faceCanvas = document.createElement('canvas');
+    faceCanvas.width = 512;
+    faceCanvas.height = 680;
+    const ctx = faceCanvas.getContext('2d')!;
+    ctx.fillStyle = '#121212';
+    ctx.fillRect(0, 0, 512, 680);
+    ctx.fillStyle = '#FFCA28';
+    ctx.fillRect(0, 0, 512, 130);
+    ctx.fillStyle = '#121212';
+    ctx.font = '900 32px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('ONE CHEESE AWAY', 256, 62);
+    ctx.font = 'bold 18px monospace';
+    ctx.fillText('HOW WAS YOUR BITE TODAY?', 256, 102);
+
+    ctx.fillStyle = '#FFF4DE';
+    ctx.font = 'bold 26px sans-serif';
+    ctx.fillText('SHARE AN HONEST', 256, 195);
+    ctx.fillText('GOOGLE REVIEW', 256, 232);
+
+    ctx.fillStyle = '#FFF4DE';
+    ctx.fillRect(114, 260, 284, 284);
+    ctx.fillStyle = '#FFCA28';
+    ctx.font = 'bold 16px monospace';
+    ctx.fillText('SCAN FOR GOOGLE MAPS REVIEWS', 256, 582);
+    ctx.fillStyle = '#9E9A90';
+    ctx.font = '14px sans-serif';
+    ctx.fillText('Maskan, Gulshan e Iqbal · Karachi', 256, 620);
+
+    const faceTex = new THREE.CanvasTexture(faceCanvas);
+    faceTex.colorSpace = THREE.SRGBColorSpace;
+    faceTex.anisotropy = maxAniso;
+
+    const cardBody = new THREE.Mesh(
+      new THREE.BoxGeometry(0.96, 1.24, 0.04),
+      new THREE.MeshPhysicalMaterial({
+        color: 0xffffff,
+        map: faceTex,
+        roughness: 0.25,
+        clearcoat: 0.7,
+      }),
+    );
+    cardBody.position.set(0, 0.68, -0.02);
+    cardBody.rotation.x = -0.14;
+    cardBody.castShadow = !isSoftwareGl;
+    cardGroup.add(cardBody);
+
+    // Live scannable QR overlay plane slightly offset forward to prevent Z-fighting
+    const qrPlane = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.46, 0.46),
+      new THREE.MeshStandardMaterial({
+        color: 0xffffff,
+        map: qrTex,
+        roughness: 0.4,
+      }),
+    );
+    qrPlane.position.set(0, 0.58, 0.015);
+    qrPlane.rotation.x = -0.14;
+    cardGroup.add(qrPlane);
+
     controls.addEventListener('change', requestRender);
     const onResize = () => {
       const w = Math.max(1, mountEl.clientWidth);
@@ -181,7 +185,7 @@ export const ReviewTableScene: React.FC = () => {
       controls.dispose();
       rig.dispose();
     };
-  }, []);
+  }, [reviewUrl]);
 
   if (!webglSupported) {
     return (
@@ -189,7 +193,7 @@ export const ReviewTableScene: React.FC = () => {
         <div className="border-2 border-[#FFCA28] bg-[#121212] p-6 text-center max-w-xs">
           <p className="font-display text-2xl text-[#FFCA28]">ONE CHEESE AWAY</p>
           <p className="font-mono text-xs text-[#F0EDE5] mt-2">
-            Share an Honest Google Review · Placeholder QR Touchpoint
+            Scan or Tap for Live Google Maps Reviews
           </p>
         </div>
       </div>
@@ -201,7 +205,7 @@ export const ReviewTableScene: React.FC = () => {
       ref={mountRef}
       data-cursor="ROTATE"
       className="w-full h-full touch-none"
-      aria-label="Interactive 3D restaurant table with rotatable Google Review QR card"
+      aria-label="Interactive 3D restaurant table with live scannable Google Review QR card"
     />
   );
 };

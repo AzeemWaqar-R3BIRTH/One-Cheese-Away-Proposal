@@ -21,6 +21,7 @@ export interface StorePublicProfile {
   address: string;
   storePhone: string;
   googleMapsRating: string;
+  googleMapsReviewUrl: string;
   foodpandaRating: string;
   operatingHoursNote: string;
   pricePerPersonPkr: string;
@@ -187,13 +188,15 @@ export const ONE_CHEESE_AWAY_CONFIG: ProposalClientConfig = {
   proposalName: 'The Growth Menu · 8 Chapter Edition',
   mainHeadline: 'EVERY NIGHT KARACHI ORDERS WITHOUT YOU.',
   secondaryHeadline: '170K view cravings exist. Let us capture the orders before rivals take your tables.',
-  clientLogoUrl: '/assets/brand/one-cheese-away-logo.jpg',
+  clientLogoUrl: './assets/brand/one-cheese-away-logo.jpg',
   clientWebsite: 'https://www.onecheeseaway.com',
   clientInstagram: 'https://www.instagram.com/onecheeseaway/',
   storeProfile: {
     address: 'Shop #24, Ground Floor, Lucky Centre, Allama Shabbir Ahmed Usmani Rd, Block 4, Gulshan e Iqbal, Karachi',
     storePhone: '+92 300 1243373',
     googleMapsRating: '4.4 ★ (330+ map reviews)',
+    googleMapsReviewUrl:
+      'https://www.google.com/maps/place/One+Cheese+Away/@24.9304253,67.0962277,17z/data=!4m16!1m7!3m6!1s0x3eb3394467dfdc99:0x4d09e31587661779!2sOne+Cheese+Away!8m2!3d24.9304253!4d67.0988026!16s%2Fg%2F11kp_y1p9x!3m7!1s0x3eb3394467dfdc99:0x4d09e31587661779!8m2!3d24.9304253!4d67.0988026!9m1!1b1!16s%2Fg%2F11kp_y1p9x?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D',
     foodpandaRating: '4.5 ★ (100+ delivery reviews)',
     operatingHoursNote: 'Open late past 2:00 AM',
     pricePerPersonPkr: 'PKR 1,000 to 2,000',
@@ -496,7 +499,7 @@ export const ONE_CHEESE_AWAY_CONFIG: ProposalClientConfig = {
       concept: 'Paired signature burgers, shared fries, and two drinks built to raise average ticket size on duo orders.',
       idealWindow: 'Weekday dinners & weekend hangouts',
       marginNote: 'Bundle pricing calibrated so added fries and drinks protect gross margin per ticket.',
-      image: '/src/assets/images/karachi_food_culture_1797087717983.jpg',
+      image: './src/assets/images/karachi_food_culture_1797087717983.jpg',
     },
     {
       id: 'student-special',
@@ -505,7 +508,7 @@ export const ONE_CHEESE_AWAY_CONFIG: ProposalClientConfig = {
       concept: 'Time boxed weekday afternoon combo tailored to university and college crowds around Gulshan e Iqbal.',
       idealWindow: 'Afternoon off peak hours (Mon to Thu)',
       marginNote: 'Fills idle kitchen capacity without discounting peak weekend dinner slots.',
-      image: '/src/assets/images/hero_smash_cheeseburger_1797087715650.jpg',
+      image: './src/assets/images/hero_smash_cheeseburger_1797087715650.jpg',
     },
     {
       id: 'midnight-cravings',
@@ -514,7 +517,7 @@ export const ONE_CHEESE_AWAY_CONFIG: ProposalClientConfig = {
       concept: 'Geo fenced late evening push highlighting hot off the grill delivery or dine in during actual late operating hours.',
       idealWindow: 'Late evening (strictly aligned with live operating hours)',
       marginNote: 'Focused on high margin signature melts and quick prep sides.',
-      image: '/src/assets/images/concept_midnight_craving_1797087715275.jpg',
+      image: './src/assets/images/concept_midnight_craving_1797087715275.jpg',
     },
     {
       id: 'limited-drop',
@@ -523,7 +526,7 @@ export const ONE_CHEESE_AWAY_CONFIG: ProposalClientConfig = {
       concept: 'Monthly or bi monthly scarcity drop creating fresh urgency and repeat neighborhood conversation.',
       idealWindow: '14 day limited window',
       marginNote: 'Uses existing core inventory with one specialty topping to keep kitchen complexity low.',
-      image: '/src/assets/images/concept_kitchen_craft_1797087718651.jpg',
+      image: './src/assets/images/concept_kitchen_craft_1797087718651.jpg',
     },
   ],
   roadmap: [
@@ -752,39 +755,39 @@ export const ONE_CHEESE_AWAY_CONFIG: ProposalClientConfig = {
     logos: [
       {
         label: 'One Cheese Away Official Logo',
-        path: '/assets/brand/one-cheese-away-logo.jpg',
+        path: './assets/brand/one-cheese-away-logo.jpg',
         status: 'supplied',
       },
       {
         label: 'Rex Media Official Logo',
-        path: '/assets/brand/rex-media-logo.png',
+        path: './assets/brand/rex-media-logo.png',
         status: 'supplied',
       },
     ],
     conceptVisuals: [
       {
         label: 'Studio Smash Cheeseburger Concept',
-        path: '/src/assets/images/hero_smash_cheeseburger_1797087715650.jpg',
+        path: './src/assets/images/hero_smash_cheeseburger_1797087715650.jpg',
         note: 'Concept visual replaceable with Shoot #1 photography when available.',
       },
       {
         label: 'The Midnight Craving Vertical Concept',
-        path: '/src/assets/images/concept_midnight_craving_1797087715275.jpg',
+        path: './src/assets/images/concept_midnight_craving_1797087715275.jpg',
         note: 'Storyboard concept preview.',
       },
       {
         label: 'Behind the Bite Kitchen Concept',
-        path: '/src/assets/images/concept_kitchen_craft_1797087718651.jpg',
+        path: './src/assets/images/concept_kitchen_craft_1797087718651.jpg',
         note: 'Storyboard & Brand Face series concept preview.',
       },
       {
         label: 'Commercial Food Shoot Studio',
-        path: '/src/assets/images/portfolio_studio_table_1797087716463.jpg',
+        path: './src/assets/images/portfolio_studio_table_1797087716463.jpg',
         note: 'Studio craft demonstration visual.',
       },
       {
         label: 'Urban Dining Social Proof Concept',
-        path: '/src/assets/images/karachi_food_culture_1797087717983.jpg',
+        path: './src/assets/images/karachi_food_culture_1797087717983.jpg',
         note: 'Lifestyle & creator collaboration concept preview.',
       },
     ],

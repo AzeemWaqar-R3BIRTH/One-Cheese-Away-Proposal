@@ -220,11 +220,18 @@ export const Chapter07SearchReviewsWeb: React.FC<Chapter07SearchReviewsWebProps>
 
             <div className="h-[300px] sm:h-[340px] border border-[#F0EDE5]/15 bg-[#121212] relative">
               <LazySceneViewport fallbackLabel="Loading 3D Restaurant Table & QR Card...">
-                <ReviewTableScene />
+                <ReviewTableScene reviewUrl={config.storeProfile.googleMapsReviewUrl} />
               </LazySceneViewport>
-              <div className="absolute bottom-2.5 left-3 right-3 flex justify-between pointer-events-none font-mono text-[10px] text-[#F0EDE5]/70">
-                <span>Drag to rotate table card</span>
-                <span>Placeholder QR until live URL supplied</span>
+              <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between gap-2 font-mono text-[10px] text-[#F0EDE5]/75">
+                <span className="pointer-events-none">Drag to rotate table card</span>
+                <a
+                  href={config.storeProfile.googleMapsReviewUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#FFCA28] hover:underline underline-offset-4"
+                >
+                  Open Live Google Reviews
+                </a>
               </div>
             </div>
           </div>

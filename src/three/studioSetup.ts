@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import QRCode from 'qrcode';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 export function detectSoftwareWebGL(): boolean {
@@ -343,6 +344,45 @@ export function createPlaceholderQrTexture(maxAnisotropy: number): THREE.CanvasT
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = maxAnisotropy;
+  return tex;
+}
+
+export function createLiveQrTexture(
+  url: string,
+  maxAnisotropy: number,
+  onReady?: () => void,
+): THREE.CanvasTexture {
+  const canvas = document.createElement('canvas');
+  canvas.width = 512;
+  canvas.height = 512;
+  const ctx = canvas.getContext('2d')!;
+  ctx.fillStyle = '#FFF4DE';
+  ctx.fillRect(0, 0, 512, 512);
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = maxAnisotropy;
+  tex.minFilter = THREE.LinearFilter;
+  tex.magFilter = THREE.NearestFilter;
+
+  QRCode.toCanvas(
+    canvas,
+    url,
+    {
+      width: 512,
+      margin: 2,
+      errorCorrectionLevel: 'M',
+      color: {
+        dark: '#121212',
+        light: '#FFF4DE',
+      },
+    },
+    () => {
+      tex.needsUpdate = true;
+      onReady?.();
+    },
+  );
+
   return tex;
 }
 
