@@ -93,7 +93,7 @@ export const ChapterNav: React.FC<ChapterNavProps> = ({
               onClick={() => jumpTo('ch-03')}
               className="hover:text-[#FFCA28] transition-colors whitespace-nowrap shrink-0 cursor-pointer py-1.5"
             >
-              5 Rivals
+              4 Rivals
             </button>
             <button
               type="button"

@@ -30,29 +30,33 @@ test('buildProposalSummaryText preserves PKR 350,000 retainer, direct services, 
     deliverables: ['8 professionally edited reels'],
     exclusions: ['Advertising expenditure'],
     contactEmail: 'contact@rexmedia.ae',
-    contactPhone: '+92310290090',
+    contactPhone: '+923102908090',
     websiteUrl: 'https://www.rexmedia.ae',
   });
 
   assert.ok(summary.includes('PKR 350,000 / month'));
   assert.ok(summary.includes('Custom quotation required'));
   assert.ok(summary.includes('contact@rexmedia.ae'));
-  assert.ok(summary.includes('+92310290090'));
+  assert.ok(summary.includes('+923102908090'));
   assert.ok(summary.includes('www.rexmedia.ae'));
   assert.ok(summary.includes('not a legally binding agreement'));
   assert.ok(summary.includes('Brand Strategy & Creative Direction'));
   assert.equal(/[-–—]/.test(summary), false, 'Summary must not contain hyphens or dashes');
 });
 
-test('proposal config has 8 chapters, all 5 direct Karachi rivals, zero cheese pull, and zero hyphens in copy', () => {
+test('proposal config has 8 chapters, 4 direct Karachi rivals without Delizia, updated phone, and clean asset paths', () => {
   assert.equal(CHAPTERS.length, 8);
   assert.equal(CHAPTERS[0].number, '01');
   assert.equal(CHAPTERS[7].number, '08');
 
   const names = ONE_CHEESE_AWAY_CONFIG.competitors.map((c) => c.name);
-  for (const required of ['Burger Lab', "Burger O'Clock", 'Builder Burger', 'Delizia', 'OPTP']) {
+  for (const required of ['Burger Lab', "Burger O'Clock", 'Builder Burger', 'OPTP']) {
     assert.ok(names.includes(required), `Missing competitor: ${required}`);
   }
+  assert.equal(names.includes('Delizia'), false, 'Delizia must be removed from competitors');
+  assert.equal(ONE_CHEESE_AWAY_CONFIG.agency.phone, '+923102908090');
+  assert.equal(ONE_CHEESE_AWAY_CONFIG.agency.whatsappUrl, 'https://wa.me/923102908090');
+  assert.equal(ONE_CHEESE_AWAY_CONFIG.clientLogoUrl.includes('aistudio'), false);
   assert.equal(ONE_CHEESE_AWAY_CONFIG.commercial.baseRetainerPkr, 350000);
 
   const visibleCopy = [

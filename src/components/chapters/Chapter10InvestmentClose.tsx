@@ -498,7 +498,7 @@ export const Chapter10InvestmentClose: React.FC<Chapter10InvestmentCloseProps> =
                 DON&apos;T GIVE RIVALS ANOTHER 30 DAYS IN MASKAN.
               </h3>
               <p className="text-sm sm:text-base text-[#F0EDE5]/80 mt-3 leading-relaxed">
-                Every week without consistent reels, geo targeted ads, and Maps optimization loses orders to Burger Lab, Burger O&apos;Clock, Builder Burger, Delizia, and OPTP. Reach us directly on WhatsApp, phone, or email to book Shoot #1.
+                Every week without consistent reels, geo targeted ads, and Maps optimization loses orders to Burger Lab, Burger O&apos;Clock, Builder Burger, and OPTP. Reach us directly on WhatsApp, phone, or email to book Shoot #1.
               </p>
             </div>
 
@@ -740,7 +740,7 @@ export const Chapter10InvestmentClose: React.FC<Chapter10InvestmentCloseProps> =
             <a href={`tel:${config.agency.phone}`} className="min-h-[40px] inline-flex items-center px-2 hover:text-[#FFCA28]">
               {config.agency.phone}
             </a>
-            <a href={config.agency.whatsappUrl} target="_blank" rel="noopener noreferrer" className="min-h-[40px] inline-flex items-center px-2 hover:text-[#FFCA28]">
+            <a href={whatsappMeetingHref} target="_blank" rel="noopener noreferrer" className="min-h-[40px] inline-flex items-center px-2 hover:text-[#FFCA28]">
               WhatsApp
             </a>
             <a href={config.agency.instagram} target="_blank" rel="noopener noreferrer" className="min-h-[40px] inline-flex items-center px-2 hover:text-[#FFCA28]">

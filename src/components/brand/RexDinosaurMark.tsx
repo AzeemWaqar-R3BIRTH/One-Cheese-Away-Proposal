@@ -1,8 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { soundManager } from '../../audio/SoundManager';
 
-export const REX_LOGO_URL =
-  '/assets/aistudio/rex_logo_transparent_4k_optimized_500_a84e2e75.png';
+export const REX_LOGO_URL = '/assets/brand/rex-media-logo.png';
 
 interface RexDinosaurMarkProps {
   className?: string;

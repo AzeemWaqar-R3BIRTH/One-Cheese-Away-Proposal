@@ -7,12 +7,56 @@ export interface SoundPreferences {
 
 const STORAGE_KEY = 'rex_unfold_sound_prefs_v1';
 
+// Warm 4-bar chord cycle: Dm9 -> BbMaj7 -> Gm9 -> Am7 (late-night editorial lounge groove)
+const CHORD_PROGRESSION: ReadonlyArray<{
+  bass: number;
+  notes: readonly number[];
+  melodyPool: readonly number[];
+}> = [
+  {
+    bass: 73.42, // D2
+    notes: [146.83, 220.0, 261.63, 329.63], // D3 A3 C4 E4
+    melodyPool: [440.0, 523.25, 587.33, 659.25],
+  },
+  {
+    bass: 58.27, // Bb1
+    notes: [116.54, 174.61, 220.0, 293.66], // Bb2 F3 A3 D4
+    melodyPool: [349.23, 440.0, 523.25, 587.33],
+  },
+  {
+    bass: 98.0, // G2
+    notes: [196.0, 233.08, 293.66, 349.23], // G3 Bb3 D4 F4
+    melodyPool: [392.0, 440.0, 523.25, 659.25],
+  },
+  {
+    bass: 110.0, // A2
+    notes: [110.0, 196.0, 261.63, 329.63], // A2 G3 C4 E4
+    melodyPool: [329.63, 392.0, 523.25, 587.33],
+  },
+];
+
+// Sparse syncopated 8-step-per-bar pluck motif (-1 = rest, >=0 = melodyPool index)
+const PLUCK_PATTERN: readonly number[] = [
+  0, -1, 2, -1, -1, 1, -1, 3,
+  -1, 1, -1, 2, 0, -1, 3, -1,
+  0, -1, -1, 2, -1, 3, 1, -1,
+  -1, 2, 0, -1, 3, -1, 1, -1,
+];
+
 class CentralizedSoundManager {
   private ctx: AudioContext | null = null;
   private sfxGain: GainNode | null = null;
   private musicGain: GainNode | null = null;
-  private musicOscillators: OscillatorNode[] = [];
+  private musicBus: BiquadFilterNode | null = null;
+  private delayNode: DelayNode | null = null;
+  private lfoOsc: OscillatorNode | null = null;
+  private noiseShakerBuffer: AudioBuffer | null = null;
+
   private musicPlaying = false;
+  private schedulerTimer: number | null = null;
+  private nextStepTime = 0;
+  private currentStep = 0;
+
   private lastScratchTime = 0;
   private lastReceiptTick = 0;
   private listeners = new Set<(prefs: SoundPreferences) => void>();
@@ -73,6 +117,12 @@ class CentralizedSoundManager {
     return { ...this.prefs };
   }
 
+  private musicTargetGain(): number {
+    return this.prefs.enabled && !this.prefs.musicPaused
+      ? this.prefs.musicVolume * 0.42
+      : 0;
+  }
+
   private ensureContext(): AudioContext | null {
     if (typeof window === 'undefined') return null;
     if (!this.ctx) {
@@ -87,11 +137,10 @@ class CentralizedSoundManager {
       this.sfxGain.connect(this.ctx.destination);
 
       this.musicGain = this.ctx.createGain();
-      this.musicGain.gain.value =
-        this.prefs.enabled && !this.prefs.musicPaused
-          ? this.prefs.musicVolume * 0.16
-          : 0;
+      this.musicGain.gain.value = this.musicTargetGain();
       this.musicGain.connect(this.ctx.destination);
+
+      this.noiseShakerBuffer = this.createNoiseBuffer(this.ctx, 0.08);
     }
     if (this.ctx.state === 'suspended') {
       this.ctx.resume().catch(() => {});
@@ -105,13 +154,9 @@ class CentralizedSoundManager {
     if (ctx && this.sfxGain && this.musicGain) {
       const now = ctx.currentTime;
       this.sfxGain.gain.setTargetAtTime(this.prefs.sfxVolume, now, 0.04);
-      this.musicGain.gain.setTargetAtTime(
-        this.prefs.musicPaused ? 0 : this.prefs.musicVolume * 0.16,
-        now,
-        0.2,
-      );
-      if (startMusic && !this.prefs.musicPaused && !this.musicPlaying) {
-        this.startAmbientPad();
+      this.musicGain.gain.setTargetAtTime(this.musicTargetGain(), now, 0.25);
+      if (startMusic && !this.prefs.musicPaused) {
+        this.startAmbientSoundscape();
       }
     }
     this.emit();
@@ -122,8 +167,9 @@ class CentralizedSoundManager {
     if (this.ctx && this.sfxGain && this.musicGain) {
       const now = this.ctx.currentTime;
       this.sfxGain.gain.setTargetAtTime(0, now, 0.05);
-      this.musicGain.gain.setTargetAtTime(0, now, 0.08);
+      this.musicGain.gain.setTargetAtTime(0, now, 0.1);
     }
+    this.stopAmbientScheduler();
     this.emit();
   }
 
@@ -147,7 +193,7 @@ class CentralizedSoundManager {
     this.prefs.musicVolume = Math.max(0, Math.min(1, vol));
     if (this.ctx && this.musicGain && this.prefs.enabled && !this.prefs.musicPaused) {
       this.musicGain.gain.setTargetAtTime(
-        this.prefs.musicVolume * 0.16,
+        this.musicTargetGain(),
         this.ctx.currentTime,
         0.08,
       );
@@ -161,11 +207,12 @@ class CentralizedSoundManager {
       const ctx = this.ensureContext();
       if (ctx && this.musicGain) {
         if (this.prefs.musicPaused) {
-          this.musicGain.gain.setTargetAtTime(0, ctx.currentTime, 0.08);
+          this.musicGain.gain.setTargetAtTime(0, ctx.currentTime, 0.1);
+          this.stopAmbientScheduler();
         } else {
-          if (!this.musicPlaying) this.startAmbientPad();
+          this.startAmbientSoundscape();
           this.musicGain.gain.setTargetAtTime(
-            this.prefs.musicVolume * 0.16,
+            this.musicTargetGain(),
             ctx.currentTime,
             0.25,
           );
@@ -175,30 +222,219 @@ class CentralizedSoundManager {
     this.emit();
   }
 
-  private startAmbientPad(): void {
+  private ensureMusicBus(ctx: AudioContext): BiquadFilterNode | null {
+    if (!this.musicGain) return null;
+    if (this.musicBus) return this.musicBus;
+
+    // Warm master lowpass with gentle breathing LFO
+    const masterFilter = ctx.createBiquadFilter();
+    masterFilter.type = 'lowpass';
+    masterFilter.frequency.value = 1450;
+    masterFilter.Q.value = 0.55;
+    masterFilter.connect(this.musicGain);
+
+    const lfo = ctx.createOscillator();
+    const lfoGain = ctx.createGain();
+    lfo.type = 'sine';
+    lfo.frequency.value = 0.14; // Slow 7-second organic filter sweep
+    lfoGain.gain.value = 340;
+    lfo.connect(lfoGain);
+    lfoGain.connect(masterFilter.frequency);
+    lfo.start();
+    this.lfoOsc = lfo;
+
+    // Subtle stereo-feel dotted-8th feedback delay for electric keys & plucks
+    const delay = ctx.createDelay(1.0);
+    delay.delayTime.value = 0.34;
+    const feedback = ctx.createGain();
+    feedback.gain.value = 0.28;
+    const delayTone = ctx.createBiquadFilter();
+    delayTone.type = 'lowpass';
+    delayTone.frequency.value = 1100;
+    const delayWet = ctx.createGain();
+    delayWet.gain.value = 0.32;
+
+    delay.connect(delayTone);
+    delayTone.connect(feedback);
+    feedback.connect(delay);
+    delayTone.connect(delayWet);
+    delayWet.connect(masterFilter);
+
+    this.musicBus = masterFilter;
+    this.delayNode = delay;
+    return masterFilter;
+  }
+
+  private scheduleWarmChord(ctx: AudioContext, bus: AudioNode, time: number, chordIndex: number, barSec: number): void {
+    const chord = CHORD_PROGRESSION[chordIndex];
+
+    // Deep warm sub-bass root note with gentle fade
+    const bassOsc = ctx.createOscillator();
+    const bassGain = ctx.createGain();
+    bassOsc.type = 'sine';
+    bassOsc.frequency.setValueAtTime(chord.bass, time);
+    bassGain.gain.setValueAtTime(0.0001, time);
+    bassGain.gain.linearRampToValueAtTime(0.22, time + 0.12);
+    bassGain.gain.setTargetAtTime(0.14, time + 0.5, 0.4);
+    bassGain.gain.setTargetAtTime(0.0001, time + barSec - 0.18, 0.08);
+    bassOsc.connect(bassGain);
+    bassGain.connect(bus);
+    bassOsc.start(time);
+    bassOsc.stop(time + barSec + 0.08);
+
+    // Rhodes-style breathing electric chord voicing
+    chord.notes.forEach((freq, idx) => {
+      const osc = ctx.createOscillator();
+      const noteGain = ctx.createGain();
+      osc.type = idx % 2 === 0 ? 'triangle' : 'sine';
+      osc.frequency.setValueAtTime(freq, time);
+      osc.detune.setValueAtTime((idx - 1.5) * 4.5, time);
+
+      const peak = idx === 0 ? 0.12 : 0.085;
+      noteGain.gain.setValueAtTime(0.0001, time);
+      noteGain.gain.linearRampToValueAtTime(peak, time + 0.18 + idx * 0.03);
+      noteGain.gain.setTargetAtTime(peak * 0.55, time + barSec * 0.45, 0.45);
+      noteGain.gain.setTargetAtTime(0.0001, time + barSec - 0.22, 0.1);
+
+      osc.connect(noteGain);
+      noteGain.connect(bus);
+      osc.start(time);
+      osc.stop(time + barSec + 0.1);
+    });
+  }
+
+  private schedulePluckNote(ctx: AudioContext, bus: AudioNode, time: number, freq: number): void {
+    const osc = ctx.createOscillator();
+    const harmonic = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, time);
+    harmonic.type = 'triangle';
+    harmonic.frequency.setValueAtTime(freq * 2, time);
+
+    const harmGain = ctx.createGain();
+    harmGain.gain.setValueAtTime(0.22, time);
+
+    gain.gain.setValueAtTime(0.0001, time);
+    gain.gain.linearRampToValueAtTime(0.095, time + 0.014);
+    gain.gain.exponentialRampToValueAtTime(0.0008, time + 0.58);
+
+    osc.connect(gain);
+    harmonic.connect(harmGain);
+    harmGain.connect(gain);
+    gain.connect(bus);
+    if (this.delayNode) {
+      gain.connect(this.delayNode);
+    }
+
+    osc.start(time);
+    harmonic.start(time);
+    osc.stop(time + 0.62);
+    harmonic.stop(time + 0.62);
+  }
+
+  private scheduleSoftPulse(ctx: AudioContext, bus: AudioNode, time: number, stepInBar: number): void {
+    // Soft muted heartbeat kick on step 0 and subtle ghost on step 5 (out of 8)
+    if (stepInBar === 0 || stepInBar === 5) {
+      const kick = ctx.createOscillator();
+      const kGain = ctx.createGain();
+      kick.type = 'sine';
+      kick.frequency.setValueAtTime(88, time);
+      kick.frequency.exponentialRampToValueAtTime(42, time + 0.09);
+
+      const level = stepInBar === 0 ? 0.18 : 0.1;
+      kGain.gain.setValueAtTime(0.0001, time);
+      kGain.gain.linearRampToValueAtTime(level, time + 0.008);
+      kGain.gain.exponentialRampToValueAtTime(0.0008, time + 0.18);
+
+      kick.connect(kGain);
+      kGain.connect(bus);
+      kick.start(time);
+      kick.stop(time + 0.2);
+    }
+
+    // Whisper-soft brushed shaker on off-beats (steps 2, 4, 6)
+    if (stepInBar % 2 === 0 && stepInBar > 0 && this.noiseShakerBuffer) {
+      const src = ctx.createBufferSource();
+      src.buffer = this.noiseShakerBuffer;
+      const bp = ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.value = 4600;
+      bp.Q.value = 1.4;
+
+      const sGain = ctx.createGain();
+      sGain.gain.setValueAtTime(0.0001, time);
+      sGain.gain.linearRampToValueAtTime(0.028, time + 0.006);
+      sGain.gain.exponentialRampToValueAtTime(0.0005, time + 0.055);
+
+      src.connect(bp);
+      bp.connect(sGain);
+      sGain.connect(bus);
+      src.start(time);
+      src.stop(time + 0.065);
+    }
+  }
+
+  private startAmbientSoundscape(): void {
     const ctx = this.ctx;
     if (!ctx || !this.musicGain || this.musicPlaying) return;
-    this.musicPlaying = true;
-    // Warm D-minor9 analog pad (low subtle frequencies, never fatiguing)
-    const freqs = [146.83, 220.0, 261.63, 329.63];
-    const filter = ctx.createBiquadFilter();
-    filter.type = 'lowpass';
-    filter.frequency.value = 520;
-    filter.Q.value = 0.7;
-    filter.connect(this.musicGain);
+    const bus = this.ensureMusicBus(ctx);
+    if (!bus) return;
 
-    freqs.forEach((f, idx) => {
-      const osc = ctx.createOscillator();
-      const oscGain = ctx.createGain();
-      osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
-      osc.frequency.value = f;
-      osc.detune.value = (idx - 1.5) * 4;
-      oscGain.gain.value = idx === 0 ? 0.4 : 0.2;
-      osc.connect(oscGain);
-      oscGain.connect(filter);
-      osc.start();
-      this.musicOscillators.push(osc);
-    });
+    this.musicPlaying = true;
+    const stepDuration = 0.34; // ~88 BPM 8th-note grid: relaxed, warm, and engaging
+    const barDuration = stepDuration * 8;
+    this.nextStepTime = ctx.currentTime + 0.04;
+
+    const tick = () => {
+      if (!this.musicPlaying || !this.ctx || !this.musicBus) return;
+      if (this.ctx.state === 'suspended') {
+        this.ctx.resume().catch(() => {});
+      }
+
+      if (this.nextStepTime < this.ctx.currentTime - 0.5) {
+        this.nextStepTime = this.ctx.currentTime + 0.04;
+      }
+
+      const lookahead = 0.24;
+      while (this.nextStepTime < this.ctx.currentTime + lookahead) {
+        const barIdx = Math.floor(this.currentStep / 8) % CHORD_PROGRESSION.length;
+        const stepInBar = this.currentStep % 8;
+
+        if (stepInBar === 0) {
+          this.scheduleWarmChord(this.ctx, this.musicBus, this.nextStepTime, barIdx, barDuration);
+        }
+
+        const patternIdx = this.currentStep % PLUCK_PATTERN.length;
+        const melodyDegree = PLUCK_PATTERN[patternIdx];
+        if (melodyDegree >= 0) {
+          const freq = CHORD_PROGRESSION[barIdx].melodyPool[melodyDegree];
+          if (freq) {
+            this.schedulePluckNote(this.ctx, this.musicBus, this.nextStepTime, freq);
+          }
+        }
+
+        this.scheduleSoftPulse(this.ctx, this.musicBus, this.nextStepTime, stepInBar);
+
+        this.nextStepTime += stepDuration;
+        this.currentStep = (this.currentStep + 1) % (CHORD_PROGRESSION.length * 8);
+      }
+    };
+
+    tick();
+    this.schedulerTimer = window.setInterval(tick, 100);
+  }
+
+  private stopAmbientScheduler(): void {
+    this.musicPlaying = false;
+    if (this.schedulerTimer !== null) {
+      window.clearInterval(this.schedulerTimer);
+      this.schedulerTimer = null;
+    }
+    if (this.lfoOsc) {
+      // Keep bus reusable across unmute cycles without dangling timers
+    }
   }
 
   private createNoiseBuffer(ctx: AudioContext, durationSec: number): AudioBuffer {

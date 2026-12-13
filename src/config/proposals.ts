@@ -171,7 +171,7 @@ export interface ProposalClientConfig {
 export const CHAPTERS: ProposalChapterMeta[] = [
   { number: '01', id: 'ch-01', title: 'The Urgent Wake Up: Hungry for Growth', shortTitle: 'Wake Up', theme: 'dark' },
   { number: '02', id: 'ch-02', title: 'Brand Receipt & The Revenue Leak', shortTitle: 'Receipt & Audit', theme: 'ivory' },
-  { number: '03', id: 'ch-03', title: 'The Competitive Kitchen: 5 Karachi Rivals', shortTitle: 'Competitors', theme: 'dark' },
+  { number: '03', id: 'ch-03', title: 'The Competitive Kitchen: 4 Karachi Rivals', shortTitle: 'Competitors', theme: 'dark' },
   { number: '04', id: 'ch-04', title: 'Build Your 3D Growth Architecture', shortTitle: '3D Stack', theme: 'dark' },
   { number: '05', id: 'ch-05', title: 'Own Search, Google Reviews & Website', shortTitle: 'Search & Web', theme: 'ivory' },
   { number: '06', id: 'ch-06', title: 'Karachi Buzz, Specials & Repeat Loyalty', shortTitle: 'Buzz & Loyalty', theme: 'cheese' },
@@ -187,7 +187,7 @@ export const ONE_CHEESE_AWAY_CONFIG: ProposalClientConfig = {
   proposalName: 'The Growth Menu · 8 Chapter Edition',
   mainHeadline: 'EVERY NIGHT KARACHI ORDERS WITHOUT YOU.',
   secondaryHeadline: '170K view cravings exist. Let us capture the orders before rivals take your tables.',
-  clientLogoUrl: '/assets/aistudio/780238052_18003896450995113_829723116532214722_n_5815b2c0.jpg',
+  clientLogoUrl: '/assets/brand/one-cheese-away-logo.jpg',
   clientWebsite: 'https://www.onecheeseaway.com',
   clientInstagram: 'https://www.instagram.com/onecheeseaway/',
   storeProfile: {
@@ -213,8 +213,8 @@ export const ONE_CHEESE_AWAY_CONFIG: ProposalClientConfig = {
     instagram: 'https://www.instagram.com/rexmedia.ae/',
     linktree: 'https://linktr.ee/rexmedia.ae',
     email: 'contact@rexmedia.ae',
-    phone: '+92310290090',
-    whatsappUrl: 'https://wa.me/92310290090',
+    phone: '+923102908090',
+    whatsappUrl: 'https://wa.me/923102908090',
     bookingUrl: '',
   },
   colors: {
@@ -286,14 +286,6 @@ export const ONE_CHEESE_AWAY_CONFIG: ProposalClientConfig = {
       handle: '@builderburger.pk',
       category: 'direct',
       notes: 'Active Karachi gourmet smash rival across Gulshan & DHA.',
-    },
-    {
-      id: 'delizia',
-      name: 'Delizia',
-      handle: '@deliziapk',
-      foundedYear: 2014,
-      category: 'direct',
-      notes: 'Karachi treat and evening indulgence rival.',
     },
     {
       id: 'optp',
@@ -760,12 +752,12 @@ export const ONE_CHEESE_AWAY_CONFIG: ProposalClientConfig = {
     logos: [
       {
         label: 'One Cheese Away Official Logo',
-        path: '/assets/aistudio/780238052_18003896450995113_829723116532214722_n_5815b2c0.jpg',
+        path: '/assets/brand/one-cheese-away-logo.jpg',
         status: 'supplied',
       },
       {
         label: 'Rex Media Official Logo',
-        path: '/assets/aistudio/rex_logo_transparent_4k_optimized_500_a84e2e75.png',
+        path: '/assets/brand/rex-media-logo.png',
         status: 'supplied',
       },
     ],

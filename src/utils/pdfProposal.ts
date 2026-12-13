@@ -209,9 +209,9 @@ function drawLightPageShell(
     url: `tel:${config.agency.phone}`,
   });
   doc.setTextColor(...COLORS.mutedLight);
-  doc.text('|', 121, fy + 6.8);
+  doc.text('|', 124, fy + 6.8);
   doc.setTextColor(...COLORS.gold);
-  doc.textWithLink('WhatsApp', 125, fy + 6.8, { url: config.agency.whatsappUrl });
+  doc.textWithLink('WhatsApp', 128, fy + 6.8, { url: config.agency.whatsappUrl });
 
   doc.setTextColor(...COLORS.mutedLight);
   doc.text(`PAGE ${pageNumber} OF ${totalPages}`, w - 12, fy + 6.8, { align: 'right' });
@@ -241,6 +241,13 @@ export async function generateProposalPdf(
     unit: 'mm',
     format: 'a4',
     compress: true,
+  });
+
+  doc.setProperties({
+    title: `${config.clientName} · ${config.proposalName}`,
+    subject: `Growth Marketing Proposal by ${config.agency.name}`,
+    author: config.agency.name,
+    creator: config.agency.name,
   });
 
   const [rexLogoData, clientLogoData, heroBurgerData] = await Promise.all([
@@ -316,7 +323,7 @@ export async function generateProposalPdf(
   doc.setFontSize(8.8);
   doc.setTextColor(...COLORS.ivory);
   const wakeParagraph = doc.splitTextToSize(
-    `Right now across Gulshan e Iqbal and Maskan, diners craving melted cheddar and seared smash patties are scrolling Instagram, TikTok, and Google Maps. Without an active conversion engine, Burger Lab, Burger O'Clock, Builder Burger, Delizia, and OPTP capture that appetite first, every single night you stay quiet.`,
+    `Right now across Gulshan e Iqbal and Maskan, diners craving melted cheddar and seared smash patties are scrolling Instagram, TikTok, and Google Maps. Without an active conversion engine, Burger Lab, Burger O'Clock, Builder Burger, and OPTP capture that appetite first, every single night you stay quiet.`,
     w - 24,
   );
   doc.text(wakeParagraph, 12, y);
@@ -429,7 +436,7 @@ export async function generateProposalPdf(
   );
 
   // =========================================================================
-  // PAGE 2: CH 03 (5 KARACHI RIVALS) + CH 04 (8 LAYER GROWTH ARCHITECTURE)
+  // PAGE 2: CH 03 (4 KARACHI RIVALS) + CH 04 (8 LAYER GROWTH ARCHITECTURE)
   // =========================================================================
   doc.addPage();
   drawDarkPageShell(doc, 2, totalPages, config, rexLogoData);
@@ -446,7 +453,7 @@ export async function generateProposalPdf(
   doc.setFontSize(8.2);
   doc.setTextColor(...COLORS.mutedLight);
   doc.text(
-    'Every silent night transfers local Maskan & Gulshan cravings to these 5 direct brands. Here is how we counter them:',
+    'Every silent night transfers local Maskan & Gulshan cravings to these 4 direct brands. Here is how we counter them:',
     12,
     y,
   );
@@ -467,11 +474,6 @@ export async function generateProposalPdf(
       brand: 'Builder Burger (@builderburger.pk)',
       threat: 'Distinctive craft burger framing and strong appeal among younger Gulshan diner groups.',
       counter: 'Build a founder/kitchen personality series plus Double Trouble & Student Special combos.',
-    },
-    {
-      brand: 'Delizia (@deliziapk)',
-      threat: 'Polished indulgence visuals capturing evening treat and dessert/savory wallet share.',
-      counter: 'Elevate studio lighting & texture reels so seared smash patties & cheddar look unmistakable.',
     },
     {
       brand: 'OPTP (@optppakistan)',
@@ -832,7 +834,7 @@ export async function generateProposalPdf(
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(8.5);
   doc.setTextColor(...COLORS.charcoal);
-  doc.text('BOOK VIA WHATSAPP (+92310290090)', 16 + ctaW / 2, y + 17.8, { align: 'center' });
+  doc.text(`BOOK VIA WHATSAPP (${config.agency.phone})`, 16 + ctaW / 2, y + 17.8, { align: 'center' });
   doc.link(16, y + 11, ctaW, 11, { url: whatsappLink });
 
   doc.setFillColor(...COLORS.teal);
@@ -867,7 +869,12 @@ export async function generateProposalPdf(
     url: 'https://www.instagram.com/rexmedia.ae/',
   });
 
-  if (typeof window !== 'undefined' && /^https?:/i.test(window.location.href)) {
+  const isCustomPublicHost =
+    typeof window !== 'undefined' &&
+    /^https?:/i.test(window.location.href) &&
+    /(rexmedia\.ae|onecheeseaway\.com)$/i.test(window.location.hostname);
+
+  if (isCustomPublicHost) {
     doc.setTextColor(...COLORS.ivory);
     doc.text('Interactive Web:', 112, y + 35);
     doc.setTextColor(...COLORS.gold);

@@ -221,7 +221,7 @@ export default function App() {
             }}
           />
 
-          <main>
+          <main className="proposal-reveal">
             <Chapter01HeroUrgency
               config={config}
               onExploreNext={() => navigateToChapter('ch-02')}

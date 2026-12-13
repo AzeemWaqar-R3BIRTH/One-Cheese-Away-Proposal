@@ -32,14 +32,6 @@ const RIVAL_PLAYBOOK_THREATS = [
       'Build a relatable kitchen and founder story series paired with Double Trouble and Student Special combos.',
   },
   {
-    brand: 'Delizia',
-    handle: '@deliziapk',
-    threat:
-      'Polished indulgence visuals capturing Karachi evening treat, dessert, and savory wallet share across social feeds.',
-    counter:
-      'Elevate studio lighting and crisp texture reels so every seared smash patty and melted cheddar bite looks unmistakable.',
-  },
-  {
     brand: 'OPTP',
     handle: '@optppakistan',
     threat:
@@ -91,14 +83,13 @@ export const Chapter03Competitors: React.FC<Chapter03CompetitorsProps> = ({ conf
               In Karachi&apos;s burger market, quiet feeds hand daily orders directly to{' '}
               <strong className="text-[#FFCA28]">Burger Lab</strong>,{' '}
               <strong className="text-[#FFCA28]">Burger O&apos;Clock</strong>,{' '}
-              <strong className="text-[#FFCA28]">Builder Burger</strong>,{' '}
-              <strong className="text-[#FFCA28]">Delizia</strong>, and{' '}
+              <strong className="text-[#FFCA28]">Builder Burger</strong>, and{' '}
               <strong className="text-[#FFCA28]">OPTP</strong>. Here is exactly how each brand competes for your diners and how Rex Media counters them.
             </p>
           </div>
         </div>
 
-        {/* 5 Brand Karachi Direct Competition Threat & Counter Grid */}
+        {/* 4 Brand Karachi Direct Competition Threat & Counter Grid */}
         <div className="border border-[#FFCA28]/35 bg-[#181818] p-5 sm:p-6 md:p-8">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
             <div className="flex items-center gap-2.5">
@@ -108,15 +99,15 @@ export const Chapter03Competitors: React.FC<Chapter03CompetitorsProps> = ({ conf
               </p>
             </div>
             <span className="font-mono text-[11px] text-[#F0EDE5]/60">
-              5 Direct Brands Tracked
+              4 Direct Brands Tracked
             </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
             {RIVAL_PLAYBOOK_THREATS.map((item) => (
               <div
                 key={item.brand}
-                className="bg-[#121212] border border-[#F0EDE5]/15 p-5 flex flex-col justify-between gap-4 md:last:col-span-2 xl:last:col-span-1"
+                className="bg-[#121212] border border-[#F0EDE5]/15 p-5 flex flex-col justify-between gap-4"
               >
                 <div>
                   <p className="font-mono text-[10px] uppercase tracking-wider text-[#F0EDE5]/55">

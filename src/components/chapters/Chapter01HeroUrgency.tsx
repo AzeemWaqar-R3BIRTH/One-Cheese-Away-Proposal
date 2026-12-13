@@ -117,7 +117,7 @@ export const Chapter01HeroUrgency: React.FC<Chapter01HeroUrgencyProps> = ({
             <p>
               Right now across Gulshan e Iqbal and Maskan, diners craving melted cheddar and seared smash patties are scrolling Instagram, TikTok, and Google Maps. Without an active conversion engine,{' '}
               <strong className="text-[#FFF4DE]">
-                Burger Lab, Burger O&apos;Clock, Builder Burger, Delizia, and OPTP
+                Burger Lab, Burger O&apos;Clock, Builder Burger, and OPTP
               </strong>{' '}
               capture that appetite first, every single night you stay quiet.
             </p>
