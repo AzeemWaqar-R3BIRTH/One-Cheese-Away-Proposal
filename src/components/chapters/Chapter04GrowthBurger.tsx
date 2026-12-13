@@ -63,14 +63,14 @@ export const Chapter04GrowthBurger: React.FC<Chapter04GrowthBurgerProps> = ({
   return (
     <section
       id="ch-04"
-      aria-label="Chapter 04: Build Your 3D Growth Burger"
+      aria-label="Chapter 04: Build Your 3D Growth Architecture"
       className="bg-[#111111] text-[#F0EDE5] py-14 sm:py-20 lg:py-28 px-4 sm:px-6 md:px-12 border-b border-[#F0EDE5]/10"
     >
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#FFCA28] mb-3">
-              Chapter 04 of 10 · Signature 3D Growth Architecture
+              Chapter 04 of 08 · Signature 3D Growth Architecture
             </p>
             <h2 className="font-display text-4xl md:text-6xl leading-[0.95] text-[#FFF4DE]">
               WHY HALF A SYSTEM LOSES MONEY.
@@ -103,7 +103,7 @@ export const Chapter04GrowthBurger: React.FC<Chapter04GrowthBurgerProps> = ({
               className="inline-flex items-center gap-2 px-5 min-h-[42px] bg-[#004643] text-[#F0EDE5] font-mono text-xs uppercase tracking-wider hover:bg-[#005a56] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Sparkles className="w-3.5 h-3.5 text-[#FFCA28]" />
-              <span>Complete Recommended Recipe</span>
+              <span>Activate Full 8 Layer Stack</span>
             </button>
 
             <button
@@ -221,7 +221,7 @@ export const Chapter04GrowthBurger: React.FC<Chapter04GrowthBurgerProps> = ({
             <div className="mt-6 pt-4 border-t border-[#F0EDE5]/15 space-y-2">
               {allComplete && (
                 <div className="p-3 bg-[#FFCA28] text-[#121212] font-mono text-xs font-bold uppercase tracking-wider">
-                  THE COMPLETE RECIPE FOR GROWTH.
+                  ALL 8 GROWTH LAYERS ACTIVATED.
                 </div>
               )}
               <p className="text-[11px] text-[#F0EDE5]/60 leading-relaxed">

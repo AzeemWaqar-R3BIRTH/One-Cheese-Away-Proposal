@@ -76,9 +76,9 @@ export const Chapter10InvestmentClose: React.FC<Chapter10InvestmentCloseProps> =
   const { baseRetainerPkr, deliverablesList, exclusionsList, services, optionalRequirements } =
     config.commercial;
 
-  const selectedIngredients = config.burgerIngredients
+  const selectedServices = config.burgerIngredients
     .filter((i) => selectedIngredientIds.includes(i.id))
-    .map((i) => `${i.culinaryName}: ${i.marketingDiscipline}`);
+    .map((i) => i.marketingDiscipline);
 
   const selectedCampaigns = config.specialsMenu
     .filter((c) => selectedCampaignIds.includes(c.id))
@@ -93,7 +93,7 @@ export const Chapter10InvestmentClose: React.FC<Chapter10InvestmentCloseProps> =
     proposalName: config.proposalName,
     agencyName: config.agency.name,
     baseRetainerPkr,
-    selectedIngredients,
+    selectedServices,
     selectedCampaigns,
     selectedOptionalItems: selectedOptionals,
     deliverables: deliverablesList,
@@ -157,18 +157,18 @@ export const Chapter10InvestmentClose: React.FC<Chapter10InvestmentCloseProps> =
     trackProposalEvent({ type: 'contact_click', action: 'copy_summary' });
   };
 
-  const conciseEmailSubject = `${config.clientName} x ${config.agency.name} — Priority Growth Retainer (${formatPkr(baseRetainerPkr)}/mo)`;
+  const conciseEmailSubject = `${config.clientName} x ${config.agency.name} · Priority Growth Retainer (${formatPkr(baseRetainerPkr)}/mo)`;
   const conciseEmailBody = [
     `Hi ${config.agency.name} Team,`,
     ``,
-    `We reviewed the 10-chapter ${config.proposalName} for ${config.clientName} (${formatPkr(baseRetainerPkr)} / month).`,
-    `Selected Burger Priorities (${selectedIngredients.length}/8): ${
-      selectedIngredients.length > 0 ? selectedIngredients.join(', ') : 'Full 8-layer stack'
+    `We reviewed the 8 chapter ${config.proposalName} for ${config.clientName} (${formatPkr(baseRetainerPkr)} / month).`,
+    `Selected Core Services (${selectedServices.length}/8): ${
+      selectedServices.length > 0 ? selectedServices.join(', ') : 'All 8 core growth services'
     }`,
-    `Selected Specials: ${
+    `Selected Campaign Tracks: ${
       selectedCampaigns.length > 0 ? selectedCampaigns.join(', ') : 'To be finalized'
     }`,
-    `Optional Add-Ons: ${
+    `Optional Add Ons: ${
       selectedOptionals.length > 0
         ? selectedOptionals.map((o) => o.title).join(', ')
         : 'None selected'
@@ -193,9 +193,9 @@ export const Chapter10InvestmentClose: React.FC<Chapter10InvestmentCloseProps> =
   };
 
   const whatsappMessage = encodeURIComponent(
-    `Hi ${config.agency.name}, we reviewed the 10-chapter ${config.proposalName} (${formatPkr(baseRetainerPkr)}/mo) for ${config.clientName} (Priorities: ${
-      selectedIngredients.length
-    }/8 layers, Specials: ${
+    `Hi ${config.agency.name}, we reviewed the 8 chapter ${config.proposalName} (${formatPkr(baseRetainerPkr)}/mo) for ${config.clientName} (Selected Services: ${
+      selectedServices.length
+    }/8, Campaign Tracks: ${
       selectedCampaigns.length > 0 ? selectedCampaigns.join(', ') : 'None yet'
     }) and want to lock our Month 1 shoot slot.`,
   );
@@ -203,19 +203,19 @@ export const Chapter10InvestmentClose: React.FC<Chapter10InvestmentCloseProps> =
 
   return (
     <section
-      id="ch-10"
-      aria-label="Chapter 10: The Growth Menu and Priority Booking"
+      id="ch-08"
+      aria-label="Chapter 08: The Growth Menu and Priority Booking"
       className="bg-[#F0EDE5] text-[#121212] border-b border-[#121212]/15"
     >
-      {/* Part 1: The Growth Menu Quotation & 7-Point Service Breakdown */}
+      {/* Part 1: The Growth Menu Quotation & Service Breakdown */}
       <div className="max-w-7xl mx-auto py-14 sm:py-20 lg:py-24 px-4 sm:px-6 md:px-12 space-y-12">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#004643] font-semibold mb-3">
-              Chapter 10 of 10 · Investment &amp; Priority Execution
+              Chapter 08 of 08 · Investment &amp; Priority Execution
             </p>
             <h2 className="font-display text-4xl md:text-6xl lg:text-7xl leading-[0.95] text-[#121212]">
-              LESS THAN THE COST OF ONE JUNIOR HIRE. AN ENTIRE GROWTH TEAM.
+              YOUR COMPLETE GROWTH ENGINE. ONE CLEAR MONTHLY INVESTMENT.
             </h2>
           </div>
 
@@ -228,21 +228,24 @@ export const Chapter10InvestmentClose: React.FC<Chapter10InvestmentCloseProps> =
               <span className="font-mono text-sm font-normal text-[#F0EDE5]/75"> / month</span>
             </p>
             <p className="font-mono text-[11px] text-[#F0EDE5]/75 mt-1">
-              Replaces videographer + editor + media buyer + SEO specialist
+              Full strategy + production + media buying + local SEO team
             </p>
           </div>
         </div>
 
-        {/* Deliverables vs Exclusions */}
+        {/* Deliverables vs Exclusions (Single Column Monthly Deliverables List) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           <div className="lg:col-span-7 bg-white border-2 border-[#121212] p-6 md:p-8">
             <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#004643] font-semibold mb-5">
               16 Included Monthly Deliverables
             </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-sm">
+            <div data-testid="monthly-deliverables-list" className="grid grid-cols-1 gap-3 text-sm">
               {deliverablesList.map((item, idx) => (
-                <div key={item} className="flex items-start gap-2.5">
-                  <span className="font-mono text-xs text-[#004643] font-bold tabular-nums mt-0.5">
+                <div
+                  key={item}
+                  className="flex items-start gap-3 pb-2.5 border-b border-[#121212]/10 last:border-b-0 last:pb-0"
+                >
+                  <span className="font-mono text-xs text-[#004643] font-bold tabular-nums mt-0.5 shrink-0">
                     {String(idx + 1).padStart(2, '0')}
                   </span>
                   <span>{item}</span>
@@ -259,7 +262,7 @@ export const Chapter10InvestmentClose: React.FC<Chapter10InvestmentCloseProps> =
               <ul className="space-y-3 text-sm text-[#F0EDE5]/85">
                 {exclusionsList.map((ex) => (
                   <li key={ex} className="flex items-start gap-2.5">
-                    <span className="font-mono text-xs text-[#FF9F1C] mt-0.5">—</span>
+                    <span className="font-mono text-xs text-[#FF9F1C] mt-0.5">•</span>
                     <span>{ex}</span>
                   </li>
                 ))}
@@ -343,10 +346,10 @@ export const Chapter10InvestmentClose: React.FC<Chapter10InvestmentCloseProps> =
         {/* Optional Requirements */}
         <div className="bg-white border border-[#121212]/20 p-6 md:p-8">
           <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#004643] font-semibold mb-1">
-            Optional Add-On Modules
+            Optional Add On Modules
           </p>
           <p className="text-sm text-[#121212]/75 mb-5">
-            Toggle any add-ons to include in your discussion ticket. Base retainer stays {formatPkr(baseRetainerPkr)} / month.
+            Toggle any add ons to include in your discussion ticket. Base retainer stays {formatPkr(baseRetainerPkr)} / month.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {optionalRequirements.map((opt) => {
@@ -431,37 +434,37 @@ export const Chapter10InvestmentClose: React.FC<Chapter10InvestmentCloseProps> =
             <div className="space-y-4 border-b border-dashed border-[#121212]/25 pb-5 mb-5">
               <div>
                 <p className="text-[11px] font-bold uppercase text-[#004643] mb-1">
-                  Selected Burger Priorities ({selectedIngredients.length}/8)
+                  Selected Core Services ({selectedServices.length}/8)
                 </p>
                 <ul className="space-y-1 text-xs">
-                  {selectedIngredients.length > 0 ? (
-                    selectedIngredients.map((item) => <li key={item}>• {item}</li>)
+                  {selectedServices.length > 0 ? (
+                    selectedServices.map((item) => <li key={item}>• {item}</li>)
                   ) : (
-                    <li>• Full 8-layer recipe recommended</li>
+                    <li>• All 8 core growth services included</li>
                   )}
                 </ul>
               </div>
 
               <div>
                 <p className="text-[11px] font-bold uppercase text-[#004643] mb-1">
-                  Selected Specials ({selectedCampaigns.length})
+                  Selected Campaign Tracks ({selectedCampaigns.length})
                 </p>
                 <p className="text-xs">
                   {selectedCampaigns.length > 0
                     ? selectedCampaigns.join(', ')
-                    : 'None selected yet in Chapter 08'}
+                    : 'None selected yet in Chapter 06'}
                 </p>
               </div>
 
               <div>
                 <p className="text-[11px] font-bold uppercase text-[#004643] mb-1">
-                  Optional Add-Ons ({selectedOptionals.length})
+                  Optional Add Ons ({selectedOptionals.length})
                 </p>
                 {selectedOptionals.length > 0 ? (
                   <ul className="space-y-1 text-xs">
                     {selectedOptionals.map((opt) => (
                       <li key={opt.title}>
-                        • {opt.title} —{' '}
+                        • {opt.title} ·{' '}
                         {opt.pricePkr !== null ? formatPkr(opt.pricePkr) : 'Custom quotation required'}
                       </li>
                     ))}
@@ -480,7 +483,7 @@ export const Chapter10InvestmentClose: React.FC<Chapter10InvestmentCloseProps> =
                 </span>
               </div>
               <p className="text-[11px] text-[#121212]/70">
-                Paid advertising spend is separate. Exploratory planning ticket — not a legally binding contract.
+                Paid advertising spend is separate. Exploratory planning ticket, not a legally binding contract.
               </p>
             </div>
           </div>
@@ -495,7 +498,7 @@ export const Chapter10InvestmentClose: React.FC<Chapter10InvestmentCloseProps> =
                 DON&apos;T GIVE RIVALS ANOTHER 30 DAYS IN MASKAN.
               </h3>
               <p className="text-sm sm:text-base text-[#F0EDE5]/80 mt-3 leading-relaxed">
-                Every week without consistent reels, geo-ads, and Maps optimization loses orders to Burger Lab, Burger O&apos;Clock, Builder Burger, Delizia, and OPTP. Reach us directly on WhatsApp, phone, or email to book Shoot #1.
+                Every week without consistent reels, geo targeted ads, and Maps optimization loses orders to Burger Lab, Burger O&apos;Clock, Builder Burger, Delizia, and OPTP. Reach us directly on WhatsApp, phone, or email to book Shoot #1.
               </p>
             </div>
 
@@ -590,10 +593,10 @@ export const Chapter10InvestmentClose: React.FC<Chapter10InvestmentCloseProps> =
                   soundManager.playConfirm();
                   trackProposalEvent({ type: 'contact_click', action: 'visit_rex_media' });
                 }}
-                className="px-4 min-h-[48px] border border-[#F0EDE5]/30 text-[#F0EDE5] font-mono text-xs uppercase tracking-[0.1em] hover:border-[#FFCA28] hover:text-[#FFCA28] transition-colors flex items-center justify-center gap-2 text-center sm:whitespace-nowrap"
+                className="px-3 min-h-[48px] border border-[#F0EDE5]/30 text-[#F0EDE5] font-mono text-xs uppercase tracking-[0.08em] hover:border-[#FFCA28] hover:text-[#FFCA28] transition-colors flex items-center justify-center gap-1.5 text-center whitespace-nowrap"
               >
-                <ExternalLink className="w-4 h-4 shrink-0" />
-                <span>Visit www.rexmedia.ae</span>
+                <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                <span>www.rexmedia.ae</span>
               </a>
             </div>
 
@@ -685,7 +688,7 @@ export const Chapter10InvestmentClose: React.FC<Chapter10InvestmentCloseProps> =
 
           {allChaptersVisited && (
             <div className="max-w-lg mx-auto p-3.5 border border-[#004643] bg-[#004643]/30 text-xs font-mono text-[#FFF4DE]">
-              Full 10-Chapter Dossier Explored — Ready for Shoot #1.
+              Full 8 Chapter Dossier Explored · Ready for Shoot #1.
             </div>
           )}
 
@@ -699,7 +702,7 @@ export const Chapter10InvestmentClose: React.FC<Chapter10InvestmentCloseProps> =
               }}
               className="min-h-[40px] px-3 py-2 text-[#F0EDE5]/60 hover:text-[#FFCA28] underline underline-offset-4 cursor-pointer"
             >
-              Kitchen Ticket #042
+              Production Ticket #042
             </button>
             <button
               type="button"
@@ -716,9 +719,9 @@ export const Chapter10InvestmentClose: React.FC<Chapter10InvestmentCloseProps> =
 
           {ticketRevealed && (
             <div className="max-w-md mx-auto bg-[#F0EDE5] text-[#121212] p-4 font-mono text-xs text-left">
-              <p className="font-bold text-[#004643] mb-1">KITCHEN TICKET #042 // SPECIAL NOTE</p>
+              <p className="font-bold text-[#004643] mb-1">PRODUCTION TICKET #042 // SPECIAL NOTE</p>
               <p>
-                1x Extra Cheese Pull · 0x Generic Canva Templates · Served hot in Maskan, Gulshan-e-Iqbal.
+                1x Studio Growth Production · 0x Generic Templates · Served hot in Maskan, Gulshan e Iqbal.
               </p>
             </div>
           )}
@@ -807,7 +810,7 @@ export const Chapter10InvestmentClose: React.FC<Chapter10InvestmentCloseProps> =
               <div className="p-3 bg-[#1C1C1C] border border-[#F0EDE5]/15">
                 <div className="flex items-center justify-between gap-2 mb-1.5">
                   <span className="font-mono text-[10px] uppercase text-[#FFCA28]">
-                    Pre-Filled Message
+                    Pre Filled Message
                   </span>
                   <button
                     type="button"

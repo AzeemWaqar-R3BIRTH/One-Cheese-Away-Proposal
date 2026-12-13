@@ -104,7 +104,7 @@ export const ReviewTableScene: React.FC = () => {
     ctx.fillText('PLACEHOLDER QR · SCAN WHEN LIVE', 256, 568);
     ctx.fillStyle = '#9E9A90';
     ctx.font = '14px sans-serif';
-    ctx.fillText('Maskan, Gulshan-e-Iqbal · Karachi', 256, 610);
+    ctx.fillText('Maskan, Gulshan e Iqbal · Karachi', 256, 610);
 
     const faceTex = new THREE.CanvasTexture(faceCanvas);
     faceTex.colorSpace = THREE.SRGBColorSpace;

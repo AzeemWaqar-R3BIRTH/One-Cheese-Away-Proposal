@@ -28,7 +28,7 @@ const CHANNELS = [
     id: 'google-maps',
     name: 'Google Business Profile',
     items: ['Verified pin, live hours & direct order link', 'Review QR cards on tables', 'Active owner review replies'],
-    intent: 'Wins high-intent "near me" map taps with zero per-click ad spend.',
+    intent: 'Wins high intent "near me" map taps with zero per click ad spend.',
   },
   {
     id: 'ai-search',
@@ -58,8 +58,8 @@ export const Chapter07SearchReviewsWeb: React.FC<Chapter07SearchReviewsWebProps>
 
   return (
     <section
-      id="ch-07"
-      aria-label="Chapter 07: Search, Google Reviews and Website"
+      id="ch-05"
+      aria-label="Chapter 05: Search, Google Reviews and Website"
       className="bg-[#F0EDE5] text-[#121212] py-14 sm:py-20 lg:py-28 px-4 sm:px-6 md:px-12 border-b border-[#121212]/15"
     >
       <div className="max-w-7xl mx-auto space-y-14">
@@ -68,14 +68,14 @@ export const Chapter07SearchReviewsWeb: React.FC<Chapter07SearchReviewsWebProps>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
             <div className="lg:col-span-7">
               <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#004643] font-semibold mb-3">
-                Chapter 07 of 10 · Search, Reputation &amp; Direct Storefront
+                Chapter 05 of 08 · Search, Reputation &amp; Direct Storefront
               </p>
               <h2 className="font-display text-4xl md:text-6xl leading-[0.95] text-[#121212]">
                 WIN THE SEARCH BEFORE THEY PICK A RIVAL.
               </h2>
             </div>
             <div className="lg:col-span-5 text-sm md:text-base text-[#121212]/80 leading-relaxed">
-              Every night hungry locals type &ldquo;best burgers near Maskan&rdquo; and hand their money to whoever holds the cleanest Google Maps listing, freshest reviews, and fastest 2-tap checkout.
+              Every night hungry locals type &ldquo;best burgers near Maskan&rdquo; and hand their money to whoever holds the cleanest Google Maps listing, freshest reviews, and fastest 2 tap checkout.
             </div>
           </div>
 
@@ -105,7 +105,7 @@ export const Chapter07SearchReviewsWeb: React.FC<Chapter07SearchReviewsWebProps>
             </div>
             <div className="p-3 bg-[#FAF8F4] border border-[#121212]/10">
               <p className="font-mono text-[10px] uppercase tracking-wider text-[#004643] font-bold">
-                Ticket &amp; Late-Night Window
+                Ticket &amp; Late Night Window
               </p>
               <p className="font-display text-2xl text-[#121212] mt-1">
                 {config.storeProfile.pricePerPersonPkr}
@@ -208,13 +208,13 @@ export const Chapter07SearchReviewsWeb: React.FC<Chapter07SearchReviewsWebProps>
           <div className="lg:col-span-5 bg-[#121212] text-[#F0EDE5] border border-[#121212] p-5 sm:p-6 flex flex-col justify-between gap-4">
             <div>
               <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#FFCA28]">
-                In-Store Reputation Loop
+                In Store Reputation Loop
               </p>
               <h3 className="font-display text-3xl text-[#FFF4DE] mt-1">
-                TURN HAPPY TABLES INTO 5-STAR PROOF
+                TURN HAPPY TABLES INTO 5 STAR PROOF
               </h3>
               <p className="text-xs sm:text-sm text-[#F0EDE5]/80 mt-2 leading-relaxed">
-                Every dining shift leaves happy customers silent online. Brass-and-acrylic table QR touchpoints plus attentive reply care grow real Google trust effortlessly.
+                Every dining shift leaves happy customers silent online. Brass and acrylic table QR touchpoints plus attentive reply care grow real Google trust effortlessly.
               </p>
             </div>
 
@@ -255,7 +255,7 @@ export const Chapter07SearchReviewsWeb: React.FC<Chapter07SearchReviewsWebProps>
                   <div className="relative min-h-[300px] sm:min-h-[270px] border border-[#121212]/20 overflow-hidden select-none mb-3">
                     <div className="absolute inset-0 bg-[#121212] text-[#F0EDE5] p-4 flex flex-col justify-between gap-2">
                       <div className="flex justify-between items-center text-[11px] font-mono">
-                        <span className="text-[#FFCA28]">AFTER · 2-TAP CHECKOUT</span>
+                        <span className="text-[#FFCA28]">AFTER · 2 TAP CHECKOUT</span>
                         <span className="text-[#4ade80]">Direct Orders Up</span>
                       </div>
                       <div className="grid grid-cols-1 gap-2 text-xs">
@@ -264,8 +264,8 @@ export const Chapter07SearchReviewsWeb: React.FC<Chapter07SearchReviewsWebProps>
                           <p className="opacity-80">Double combos &amp; order CTA visible immediately.</p>
                         </div>
                         <div className="p-2.5 bg-white/5 border border-[#FFCA28]/30">
-                          <p className="font-semibold text-[#FFCA28]">Maskan One-Tap Maps</p>
-                          <p className="opacity-80">Hours &amp; directions clear—zero staff DM clutter.</p>
+                          <p className="font-semibold text-[#FFCA28]">Maskan One Tap Maps</p>
+                          <p className="opacity-80">Hours &amp; directions clear with zero staff DM clutter.</p>
                         </div>
                       </div>
                     </div>
@@ -276,7 +276,7 @@ export const Chapter07SearchReviewsWeb: React.FC<Chapter07SearchReviewsWebProps>
                     >
                       <div className="flex justify-between items-center text-[11px] font-mono">
                         <span className="text-[#121212]/75">BEFORE · FRICTION</span>
-                        <span className="text-[#991b1b]">Cart Drop-Off</span>
+                        <span className="text-[#991b1b]">Cart Drop Off</span>
                       </div>
                       <div className="grid grid-cols-1 gap-2 text-xs max-w-xs">
                         <div className="p-2.5 bg-white/75 border border-[#121212]/15">

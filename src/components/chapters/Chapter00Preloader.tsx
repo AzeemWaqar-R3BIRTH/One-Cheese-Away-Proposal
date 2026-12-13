@@ -168,7 +168,7 @@ export const Chapter00Preloader: React.FC<Chapter00PreloaderProps> = ({
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-4 font-mono text-[11px] text-[#F0EDE5]/50 uppercase tracking-[0.12em]">
-          <span>{config.agency.name} — {config.agency.tagline}</span>
+          <span>{config.agency.name} · {config.agency.tagline}</span>
           <span>{config.location}</span>
         </div>
       </div>

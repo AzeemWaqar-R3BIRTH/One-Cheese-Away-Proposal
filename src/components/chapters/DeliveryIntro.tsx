@@ -56,7 +56,7 @@ export const DeliveryIntro: React.FC<DeliveryIntroProps> = ({
       <div className="lg:col-span-5 flex-1 flex flex-col justify-between p-5 sm:p-8 md:p-10 lg:p-14 bg-[#121212]">
         <div className="flex items-center justify-between gap-3">
           <span className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.16em] sm:tracking-[0.2em] text-[#FFCA28]">
-            Special Delivery · 10-Chapter Dossier
+            Special Delivery · 8 Chapter Dossier
           </span>
           <button
             type="button"
@@ -78,7 +78,7 @@ export const DeliveryIntro: React.FC<DeliveryIntroProps> = ({
             SPECIAL DELIVERY FOR {config.clientName.toUpperCase()}
           </h2>
           <p className="text-sm sm:text-base md:text-lg text-[#F0EDE5]/80 mb-5 sm:mb-8 max-w-md leading-relaxed">
-            Every evening in Gulshan-e-Iqbal, hungry diners choose between you and five aggressive burger rivals. Unbox your 10-chapter plan to claim those orders first.
+            Every evening in Gulshan e Iqbal, hungry diners choose between you and five aggressive burger rivals. Unbox your 8 chapter plan to claim those orders first.
           </p>
 
           {!boxOpened ? (
@@ -100,7 +100,7 @@ export const DeliveryIntro: React.FC<DeliveryIntroProps> = ({
                 {config.mainHeadline}
               </h3>
               <p className="text-sm text-[#F0EDE5]/85 leading-relaxed">
-                Inside these 10 decisive chapters: why your 3,661 median views are handing daily tables to Burger Lab, Burger O&apos;Clock, Builder Burger, Delizia, and OPTP—and how one system flips it in 30 days.
+                Inside these 8 decisive chapters: why your 3,661 median views are handing daily tables to Burger Lab, Burger O&apos;Clock, Builder Burger, Delizia, and OPTP, and how one system flips it in 30 days.
               </p>
               <MagneticButton
                 type="button"

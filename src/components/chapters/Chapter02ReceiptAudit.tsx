@@ -13,10 +13,10 @@ interface Chapter02ReceiptAuditProps {
 const REEL_INSIGHTS = [
   'Opening announcement momentum shows local hype transfers fast when paired with clear branch hooks.',
   'Extreme macro food proximity triggers immediate appetite in frame one with zero presenter friction.',
-  'In-car social dining captures Karachi night hangout culture—easy to replicate as a recurring series.',
+  'In car social dining captures Karachi night hangout culture and is easy to replicate as a recurring series.',
   'Menu variety pacing keeps viewers watching through multiple price points and meal options.',
-  'Creator-led storytelling adds peer credibility that brand captions alone cannot achieve.',
-  'Hero single-burger focus converts best when closing with a direct website ordering cue.',
+  'Creator led storytelling adds peer credibility that brand captions alone cannot achieve.',
+  'Hero single burger focus converts best when closing with a direct website ordering cue.',
   'Crisp product cuts hold viewer retention when the signature cheese melt leads the first two seconds.',
   'Brand identity recognition shines brightest when paired with live sizzling kitchen context.',
 ];
@@ -175,13 +175,13 @@ export const Chapter02ReceiptAudit: React.FC<Chapter02ReceiptAuditProps> = ({
           <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-6">
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#FFCA28] mb-3">
-                Chapter 02 of 10 · Brand Receipt &amp; Revenue Leak
+                Chapter 02 of 08 · Brand Receipt &amp; Revenue Leak
               </p>
               <h2 className="font-display text-4xl md:text-6xl leading-[0.95] text-[#F0EDE5] mb-4">
                 170K PEAK PROVES DEMAND. 3,661 MEDIAN SHOWS THE LEAK.
               </h2>
               <p className="text-base text-[#F0EDE5]/85 leading-relaxed">
-                31 out of your 69 sampled reels drop below 3,000 views—meaning for most of the month, hungry Gulshan diners never see One Cheese Away in their feed at all. While your kitchen sits ready, nearby competitors grab the impulse crave.
+                31 out of your 69 sampled reels drop below 3,000 views, meaning for most of the month, hungry Gulshan diners never see One Cheese Away in their feed at all. While your kitchen sits ready, nearby competitors grab the impulse crave.
               </p>
             </div>
 
@@ -235,7 +235,7 @@ export const Chapter02ReceiptAudit: React.FC<Chapter02ReceiptAuditProps> = ({
                     Kitchen Printer Bonus Note
                   </p>
                   <p>
-                    Your top 3 reels (170K opening, 144K macro close-up, 132K in-car cheesy experience) all delivered frame-one sensory context. Standardizing that 3-second rule lifts your median floor immediately.
+                    Your top 3 reels (170K opening, 144K macro close up, 132K in car cheesy experience) all delivered frame one sensory context. Standardizing that 3 second rule lifts your median floor immediately.
                   </p>
                 </div>
               )}
@@ -292,7 +292,7 @@ export const Chapter02ReceiptAudit: React.FC<Chapter02ReceiptAuditProps> = ({
 
                 <div className="space-y-2 border-b border-dashed border-[#121212]/25 pb-5 mb-6 tabular-nums">
                   <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#004643] mb-2">
-                    Screenshot-Based Reel Sample*
+                    Screenshot Based Reel Sample*
                   </p>
                   <div className="flex justify-between">
                     <span>Readable reels sampled</span>
@@ -307,7 +307,7 @@ export const Chapter02ReceiptAudit: React.FC<Chapter02ReceiptAuditProps> = ({
                     <span className="font-semibold">18,422 vs. 3,661</span>
                   </div>
                   <div className="flex justify-between">
-                    <span>Highest-performing reel</span>
+                    <span>Highest performing reel</span>
                     <span className="font-semibold">170,000</span>
                   </div>
                 </div>
@@ -336,7 +336,7 @@ export const Chapter02ReceiptAudit: React.FC<Chapter02ReceiptAuditProps> = ({
 
                 <div className="border-b border-dashed border-[#121212]/25 pb-6 mb-5">
                   <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#004643] mb-3">
-                    Top-Performing Reels (Click any item to inspect)
+                    Top Performing Reels (Click any item to inspect)
                   </p>
                   <div className="space-y-1.5">
                     {snap.topContent.map((reel, idx) => {
@@ -372,7 +372,7 @@ export const Chapter02ReceiptAudit: React.FC<Chapter02ReceiptAuditProps> = ({
                 </div>
 
                 <p className="text-[11px] leading-relaxed text-[#121212]/70">
-                  *Preliminary screenshot-based estimates requiring account verification. Private Instagram Insights and historical paid vs. organic splits are not assumed here.
+                  *Preliminary screenshot based estimates requiring account verification. Private Instagram Insights and historical paid vs. organic splits are not assumed here.
                 </p>
               </div>
               <div className="h-4 receipt-serrated-bottom bg-transparent" />
@@ -454,12 +454,12 @@ export const Chapter02ReceiptAudit: React.FC<Chapter02ReceiptAuditProps> = ({
                   }}
                   className="inline-flex items-center gap-2 min-h-[40px] py-2 font-mono text-xs uppercase tracking-wider text-[#004643] underline underline-offset-4 hover:text-[#121212] cursor-pointer"
                 >
-                  <span>Inspect hidden cheese-slice insight</span>
+                  <span>Inspect hidden brand equity insight</span>
                 </button>
 
                 {cheeseEggUnlocked && (
                   <div className="p-4 bg-[#121212] text-[#FFF4DE] text-xs leading-relaxed">
-                    <strong className="text-[#FFCA28]">Secret Insight:</strong> Most F&amp;B brands fail by changing their colors every year. Keeping One Cheese Away&apos;s yellow-and-black equity constant lets every rupee of media compound brand memory.
+                    <strong className="text-[#FFCA28]">Secret Insight:</strong> Most F&amp;B brands fail by changing their colors every year. Keeping One Cheese Away&apos;s yellow and black equity constant lets every rupee of media compound brand memory.
                   </div>
                 )}
               </div>
@@ -559,7 +559,7 @@ export const Chapter02ReceiptAudit: React.FC<Chapter02ReceiptAuditProps> = ({
                   }
                 }}
                 className="absolute inset-0 w-full h-full touch-none cursor-crosshair z-10"
-                aria-label="Scratchable cheese-foil audit overlay. Drag across to reveal strategic insights, or press Reveal All Insights button."
+                aria-label="Scratchable gold foil audit overlay. Drag across to reveal strategic insights, or press Reveal All Insights button."
               />
             )}
           </div>

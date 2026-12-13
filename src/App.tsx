@@ -9,8 +9,6 @@ import { Chapter01HeroUrgency } from './components/chapters/Chapter01HeroUrgency
 import { Chapter02ReceiptAudit } from './components/chapters/Chapter02ReceiptAudit';
 import { Chapter03Competitors } from './components/chapters/Chapter03Competitors';
 import { Chapter04GrowthBurger } from './components/chapters/Chapter04GrowthBurger';
-import { Chapter05CreativeBlitz } from './components/chapters/Chapter05CreativeBlitz';
-import { Chapter06FunnelSimulator } from './components/chapters/Chapter06FunnelSimulator';
 import { Chapter07SearchReviewsWeb } from './components/chapters/Chapter07SearchReviewsWeb';
 import { Chapter08BuzzSpecialsLoyalty } from './components/chapters/Chapter08BuzzSpecialsLoyalty';
 import { Chapter09RoadmapControl } from './components/chapters/Chapter09RoadmapControl';
@@ -19,7 +17,7 @@ import { trackProposalEvent } from './utils/analytics';
 
 type ExperienceStage = 'preloader' | 'delivery' | 'proposal';
 
-const PREFS_STORAGE_KEY = 'rex_unfold_selections_v1';
+const PREFS_STORAGE_KEY = 'rex_unfold_selections_v2';
 
 export default function App() {
   const config = useMemo(() => resolveActiveProposal(), []);
@@ -35,7 +33,6 @@ export default function App() {
   const [activeChapterId, setActiveChapterId] = useState<string>('ch-01');
   const [scrollProgressPct, setScrollProgressPct] = useState<number>(0);
 
-  // Persisted visitor selections
   const [selectedIngredientIds, setSelectedIngredientIds] = useState<string[]>(() => {
     if (typeof window === 'undefined') return ['bottomBun', 'patty', 'cheese', 'topBun'];
     try {
@@ -51,7 +48,7 @@ export default function App() {
   });
 
   const [selectedCampaignIds, setSelectedCampaignIds] = useState<string[]>(() => {
-    if (typeof window === 'undefined') return ['double-trouble', 'cheese-drop'];
+    if (typeof window === 'undefined') return ['double-trouble', 'limited-drop'];
     try {
       const saved = window.localStorage.getItem(PREFS_STORAGE_KEY);
       if (saved) {
@@ -61,7 +58,7 @@ export default function App() {
     } catch {
       // ignore
     }
-    return ['double-trouble', 'cheese-drop'];
+    return ['double-trouble', 'limited-drop'];
   });
 
   const [selectedOptionalIds, setSelectedOptionalIds] = useState<string[]>(() => {
@@ -216,7 +213,7 @@ export default function App() {
             activeChapterId={activeChapterId}
             scrollProgressPct={scrollProgressPct}
             discoveredEggsCount={discoveredEggs.length + (allChaptersVisited ? 1 : 0)}
-            totalEggsCount={8}
+            totalEggsCount={7}
             onNavigateChapter={navigateToChapter}
             onRestartExperience={() => {
               window.scrollTo({ top: 0 });
@@ -228,7 +225,7 @@ export default function App() {
             <Chapter01HeroUrgency
               config={config}
               onExploreNext={() => navigateToChapter('ch-02')}
-              onJumpToInvestment={() => navigateToChapter('ch-10')}
+              onJumpToInvestment={() => navigateToChapter('ch-08')}
             />
             <Chapter02ReceiptAudit
               config={config}
@@ -243,11 +240,6 @@ export default function App() {
               onSetAllIngredients={setSelectedIngredientIds}
               onCompleteBurgerEgg={() => unlockEgg('complete-burger')}
             />
-            <Chapter05CreativeBlitz
-              config={config}
-              onUnlockCheesePullEgg={() => unlockEgg('cheese-pull')}
-            />
-            <Chapter06FunnelSimulator />
             <Chapter07SearchReviewsWeb config={config} />
             <Chapter08BuzzSpecialsLoyalty
               config={config}

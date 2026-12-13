@@ -156,7 +156,7 @@ export const SmartphoneMockupScene: React.FC = () => {
             ONE CHEESE AWAY
           </div>
           <p className="font-mono text-xs text-[#FFCA28] mb-2">PROPOSED UX CONCEPT</p>
-          <p className="text-xs opacity-80">Clear menu hierarchy and 2-tap direct ordering.</p>
+          <p className="text-xs opacity-80">Clear menu hierarchy and 2 tap direct ordering.</p>
         </div>
       </div>
     );

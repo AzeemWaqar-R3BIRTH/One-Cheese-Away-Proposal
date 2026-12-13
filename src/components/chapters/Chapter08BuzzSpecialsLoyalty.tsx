@@ -12,8 +12,8 @@ interface Chapter08BuzzSpecialsLoyaltyProps {
 const CREATOR_SLOTS = [
   {
     slot: 'Slot 01 · Gulshan Food Vlogger',
-    focus: 'First-bite melt & cheese-pull reaction reel',
-    image: '/src/assets/images/concept_cheese_pull_1797087715395.jpg',
+    focus: 'First bite flavor & smash sear reaction reel',
+    image: '/src/assets/images/hero_smash_cheeseburger_1797087715650.jpg',
   },
   {
     slot: 'Slot 02 · Campus Group Foodie',
@@ -22,7 +22,7 @@ const CREATOR_SLOTS = [
   },
   {
     slot: 'Slot 03 · Night Cruiser Reviewer',
-    focus: 'In-car burger & fries experience at Maskan',
+    focus: 'In car burger & fries experience at Maskan',
     image: '/src/assets/images/concept_midnight_craving_1797087715275.jpg',
   },
   {
@@ -46,22 +46,22 @@ export const Chapter08BuzzSpecialsLoyalty: React.FC<Chapter08BuzzSpecialsLoyalty
 
   return (
     <section
-      id="ch-08"
-      aria-label="Chapter 08: Karachi Buzz, Specials and Repeat Loyalty"
+      id="ch-06"
+      aria-label="Chapter 06: Karachi Buzz, Specials and Repeat Loyalty"
       className="bg-[#FFCA28] text-[#121212] py-14 sm:py-20 lg:py-28 px-4 sm:px-6 md:px-12 border-b border-[#121212]/15 overflow-x-hidden"
     >
       <div className="max-w-7xl mx-auto space-y-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
           <div className="lg:col-span-7">
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#004643] font-semibold mb-3">
-              Chapter 08 of 10 · Karachi Word-of-Mouth, Offers &amp; Retention
+              Chapter 06 of 08 · Karachi Word of Mouth, Offers &amp; Retention
             </p>
             <h2 className="font-display text-4xl md:text-6xl leading-[0.95] text-[#121212]">
-              MAKE GULSHAN TALK ABOUT YOU—AND KEEP COMING BACK.
+              MAKE GULSHAN TALK ABOUT YOU AND KEEP COMING BACK.
             </h2>
           </div>
           <div className="lg:col-span-5 text-sm md:text-base text-[#121212]/85 leading-relaxed">
-            Acquiring a customer once leaves profit on the table. Combine zero-cash-fee Karachi micro-creator buzz, margin-safe menu specials, and repeat loyalty so regulars stop checking competitor apps.
+            Acquiring a customer once leaves profit on the table. Combine zero cash fee Karachi micro creator buzz, margin safe menu specials, and repeat loyalty so regulars stop checking competitor apps.
           </div>
         </div>
 
@@ -77,7 +77,7 @@ export const Chapter08BuzzSpecialsLoyalty: React.FC<Chapter08BuzzSpecialsLoyalty
               </h3>
             </div>
             <span className="font-mono text-xs text-[#FF9F1C]">
-              Margin-checked before launch
+              Margin checked before launch
             </span>
           </div>
 

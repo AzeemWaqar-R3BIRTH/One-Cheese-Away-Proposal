@@ -1,6 +1,6 @@
 import { jsPDF } from 'jspdf';
 import { CHAPTERS, ProposalClientConfig } from '../config/proposals';
-import { formatPkr } from './calculators';
+import { formatPkr, formatReadableDate } from './calculators';
 import { REX_LOGO_URL } from '../components/brand/RexDinosaurMark';
 
 export interface GenerateProposalPdfInput {
@@ -84,15 +84,12 @@ function drawDarkPageShell(
   const w = doc.internal.pageSize.getWidth();
   const h = doc.internal.pageSize.getHeight();
 
-  // Base charcoal canvas
   doc.setFillColor(...COLORS.charcoal);
   doc.rect(0, 0, w, h, 'F');
 
-  // Top cheddar accent strip
   doc.setFillColor(...COLORS.gold);
   doc.rect(0, 0, w, 2.2, 'F');
 
-  // Top editorial bar
   doc.setFillColor(...COLORS.black);
   doc.rect(0, 2.2, w, 13, 'F');
 
@@ -119,7 +116,6 @@ function drawDarkPageShell(
     { align: 'right' },
   );
 
-  // Bottom contact footer with clickable hyperlinks
   const fy = h - 11;
   doc.setFillColor(...COLORS.black);
   doc.rect(0, fy, w, 11, 'F');
@@ -161,11 +157,9 @@ function drawLightPageShell(
   const w = doc.internal.pageSize.getWidth();
   const h = doc.internal.pageSize.getHeight();
 
-  // Base warm ivory canvas
   doc.setFillColor(...COLORS.ivory);
   doc.rect(0, 0, w, h, 'F');
 
-  // Top dark header matching website
   doc.setFillColor(...COLORS.charcoal);
   doc.rect(0, 0, w, 15.2, 'F');
   doc.setFillColor(...COLORS.gold);
@@ -194,7 +188,6 @@ function drawLightPageShell(
     { align: 'right' },
   );
 
-  // Bottom bar with clickable links
   const fy = h - 11;
   doc.setFillColor(...COLORS.charcoal);
   doc.rect(0, fy, w, 11, 'F');
@@ -260,13 +253,12 @@ export async function generateProposalPdf(
   const totalPages = 4;
 
   // =========================================================================
-  // PAGE 1: CH 01 URGENT WAKE-UP + CH 02 BRAND RECEIPT & 11 GROWTH LEAKS
+  // PAGE 1: CH 01 URGENT WAKE UP + CH 02 BRAND RECEIPT & 11 GROWTH LEAKS
   // =========================================================================
   drawDarkPageShell(doc, 1, totalPages, config, rexLogoData);
 
   let y = 24;
 
-  // Client Crest + Proposal Metadata
   if (clientLogoData) {
     try {
       doc.setDrawColor(...COLORS.gold);
@@ -279,7 +271,7 @@ export async function generateProposalPdf(
   }
 
   const headerTextX = clientLogoData ? 32 : 12;
-  drawChapterBadge(doc, headerTextX, y + 2, 'CHAPTER 01 OF 10  //  THE URGENT WAKE-UP');
+  drawChapterBadge(doc, headerTextX, y + 2, 'CHAPTER 01 OF 08  //  THE URGENT WAKE UP');
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(10);
   doc.setTextColor(...COLORS.cream);
@@ -293,7 +285,6 @@ export async function generateProposalPdf(
     y + 12.2,
   );
 
-  // Hero Visual on top-right
   if (heroBurgerData) {
     try {
       doc.setDrawColor(...COLORS.gold);
@@ -307,7 +298,6 @@ export async function generateProposalPdf(
 
   y += 22;
 
-  // Main Urgent Headline
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(22);
   doc.setTextColor(...COLORS.cream);
@@ -326,29 +316,28 @@ export async function generateProposalPdf(
   doc.setFontSize(8.8);
   doc.setTextColor(...COLORS.ivory);
   const wakeParagraph = doc.splitTextToSize(
-    `Right now across Gulshan-e-Iqbal and Maskan, diners craving melted cheddar and seared smash patties are scrolling Instagram, TikTok, and Google Maps. Without an active conversion engine, Burger Lab, Burger O'Clock, Builder Burger, Delizia, and OPTP capture that appetite first—every single night you stay quiet.`,
+    `Right now across Gulshan e Iqbal and Maskan, diners craving melted cheddar and seared smash patties are scrolling Instagram, TikTok, and Google Maps. Without an active conversion engine, Burger Lab, Burger O'Clock, Builder Burger, Delizia, and OPTP capture that appetite first, every single night you stay quiet.`,
     w - 24,
   );
   doc.text(wakeParagraph, 12, y);
   y += wakeParagraph.length * 4.2 + 4;
 
-  // 4 Immediate Gains 2x2 Grid
   const gains = [
     {
       title: '01. STOP IDLE TABLES',
-      desc: '20 original assets & up to 32 multi-platform reels/month keep One Cheese Away top-of-mind before dinner rush.',
+      desc: '20 original assets & up to 32 multi platform reels/month keep One Cheese Away top of mind before dinner rush.',
     },
     {
       title: '02. RECLAIM LOCAL DEMAND',
-      desc: 'Geo-fenced Meta Ads, Google Maps & AI Search capture Maskan & Gulshan buyers actively hunting burgers tonight.',
+      desc: 'Geo fenced Meta Ads, Google Maps & AI Search capture Maskan & Gulshan buyers actively hunting burgers tonight.',
     },
     {
       title: '03. PROTECT MARGIN',
-      desc: 'Margin-checked bundles raise average ticket size instead of margin-killing blanket delivery-app discounts.',
+      desc: 'Margin checked bundles raise average ticket size instead of margin killing blanket delivery app discounts.',
     },
     {
       title: '04. ZERO OWNER BURNOUT',
-      desc: 'One planned monthly shoot replaces daily filming chaos, inbox scrambling, and ad-hoc post boosting.',
+      desc: 'One planned monthly shoot replaces daily filming chaos, inbox scrambling, and ad hoc post boosting.',
     },
   ];
 
@@ -380,7 +369,7 @@ export async function generateProposalPdf(
   doc.setDrawColor(...COLORS.gold);
   doc.rect(12, y, w - 24, 34);
 
-  drawChapterBadge(doc, 16, y + 6, 'CHAPTER 02 OF 10  //  BRAND RECEIPT & REVENUE LEAK');
+  drawChapterBadge(doc, 16, y + 6, 'CHAPTER 02 OF 08  //  BRAND RECEIPT & REVENUE LEAK');
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(13.5);
   doc.setTextColor(...COLORS.white);
@@ -398,14 +387,13 @@ export async function generateProposalPdf(
   doc.setFontSize(8);
   doc.setTextColor(...COLORS.ivory);
   const leakLine = doc.splitTextToSize(
-    `31 out of 69 sampled reels drop below 3,000 views—leaving hungry Gulshan diners unaware for most of the month. Locking 1 planned monthly production shoot (8 reels + 12 statics across 4 platforms) stabilizes weekly order flow.`,
+    `31 out of 69 sampled reels drop below 3,000 views, leaving hungry Gulshan diners unaware for most of the month. Locking 1 planned monthly production shoot (8 reels + 12 statics across 4 platforms) stabilizes weekly order flow.`,
     w - 32,
   );
   doc.text(leakLine, 16, y + 25);
 
   y += 40;
 
-  // 11 Strategic Fix Points Compact Table
   doc.setFont('courier', 'bold');
   doc.setFontSize(8.5);
   doc.setTextColor(...COLORS.gold);
@@ -435,19 +423,19 @@ export async function generateProposalPdf(
   doc.setFontSize(6.5);
   doc.setTextColor(...COLORS.mutedLight);
   doc.text(
-    '*Preliminary screenshot-based estimates requiring account verification. Private Insights are not assumed.',
+    '*Preliminary screenshot based estimates requiring account verification. Private Insights are not assumed.',
     12,
     279,
   );
 
   // =========================================================================
-  // PAGE 2: CH 03 (5 RIVALS), CH 04 (GROWTH BURGER), CH 05 (CREATIVE BLITZ)
+  // PAGE 2: CH 03 (5 KARACHI RIVALS) + CH 04 (8 LAYER GROWTH ARCHITECTURE)
   // =========================================================================
   doc.addPage();
   drawDarkPageShell(doc, 2, totalPages, config, rexLogoData);
 
   y = 22;
-  drawChapterBadge(doc, 12, y, 'CHAPTER 03 OF 10  //  DIRECT KARACHI COMPETITION');
+  drawChapterBadge(doc, 12, y, 'CHAPTER 03 OF 08  //  DIRECT KARACHI COMPETITION');
   y += 6;
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(16);
@@ -458,239 +446,197 @@ export async function generateProposalPdf(
   doc.setFontSize(8.2);
   doc.setTextColor(...COLORS.mutedLight);
   doc.text(
-    "Every silent night transfers local Maskan & Gulshan cravings to these 5 direct brands—and how we counter them:",
+    'Every silent night transfers local Maskan & Gulshan cravings to these 5 direct brands. Here is how we counter them:',
     12,
     y,
   );
-  y += 5;
+  y += 6;
 
   const rivalMatrix = [
     {
-      brand: 'Burger Lab (99.2K · 2014)',
-      threat: 'Always-on smash visual hooks, high-frequency delivery retargeting, and strong Maps prominence.',
-      counter: 'Win Maskan locally with tighter macro cheese-pull craft & hyper-local geo-fenced Meta ads.',
+      brand: 'Burger Lab (@burgerlabpk)',
+      threat: 'Always active smash visual hooks, frequent delivery retargeting, and strong Maps prominence.',
+      counter: 'Win Maskan locally with crisp studio food craft, direct ordering funnels & hyperlocal geo ads.',
     },
     {
-      brand: "Burger O'Clock (62.4K · 2015)",
-      threat: 'Aggressive late-night craving positioning, combo offers, and steady Karachi creator seeding.',
-      counter: 'Launch Midnight Cravings & vetted Gulshan micro-creator dining nights before weekend rush.',
+      brand: "Burger O'Clock (@burgeroclock)",
+      threat: 'Aggressive late night craving positioning, combo offers, and steady Karachi creator seeding.',
+      counter: 'Launch Midnight Cravings & vetted Gulshan micro creator dining nights before weekend rush.',
     },
     {
       brand: 'Builder Burger (@builderburger.pk)',
-      threat: 'Distinctive craft-burger framing and strong appeal among younger Gulshan diner groups.',
+      threat: 'Distinctive craft burger framing and strong appeal among younger Gulshan diner groups.',
       counter: 'Build a founder/kitchen personality series plus Double Trouble & Student Special combos.',
     },
     {
-      brand: 'Delizia (@deliziapk · 2014)',
+      brand: 'Delizia (@deliziapk)',
       threat: 'Polished indulgence visuals capturing evening treat and dessert/savory wallet share.',
-      counter: 'Elevate studio lighting & ASMR texture reels so melted cheddar looks unmistakably craveable.',
+      counter: 'Elevate studio lighting & texture reels so seared smash patties & cheddar look unmistakable.',
     },
     {
-      brand: 'OPTP (@optppakistan · 1998)',
+      brand: 'OPTP (@optppakistan)',
       threat: 'Massive QSR recall, Google search dominance on "burgers near me", and fast ordering funnels.',
-      counter: 'Optimize Google Business Profile, AI Search schema, and a friction-free 2-tap website menu.',
+      counter: 'Optimize Google Business Profile, AI Search schema, and a friction free 2 tap website menu.',
     },
   ];
 
   rivalMatrix.forEach((r) => {
     doc.setFillColor(...COLORS.panelDark);
     doc.setDrawColor(50, 50, 50);
-    doc.rect(12, y, w - 24, 15.5, 'FD');
+    doc.rect(12, y, w - 24, 17, 'FD');
 
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(8.2);
     doc.setTextColor(...COLORS.gold);
-    doc.text(doc.splitTextToSize(r.brand, 35), 14.5, y + 5.8);
+    doc.text(doc.splitTextToSize(r.brand, 36), 14.5, y + 6.2);
 
     doc.setFont('courier', 'bold');
     doc.setFontSize(6.8);
     doc.setTextColor(...COLORS.orange);
-    doc.text('WHY THEY STEAL ORDERS:', 52, y + 4.8);
+    doc.text('WHY THEY STEAL ORDERS:', 53, y + 5);
     doc.setFont('helvetica', 'normal');
-    doc.setFontSize(7.4);
+    doc.setFontSize(7.5);
     doc.setTextColor(...COLORS.ivory);
-    doc.text(doc.splitTextToSize(r.threat, 64), 52, y + 8.6);
+    doc.text(doc.splitTextToSize(r.threat, 63), 53, y + 9);
 
     doc.setFont('courier', 'bold');
     doc.setFontSize(6.8);
     doc.setTextColor(...COLORS.green);
-    doc.text('ONE CHEESE AWAY COUNTER:', 122, y + 4.8);
+    doc.text('ONE CHEESE AWAY COUNTER:', 122, y + 5);
     doc.setFont('helvetica', 'normal');
-    doc.setFontSize(7.4);
+    doc.setFontSize(7.5);
     doc.setTextColor(...COLORS.cream);
-    doc.text(doc.splitTextToSize(r.counter, 72), 122, y + 8.6);
+    doc.text(doc.splitTextToSize(r.counter, 72), 122, y + 9);
 
-    y += 17;
+    y += 18.8;
   });
 
-  y += 4;
-  drawChapterBadge(doc, 12, y, 'CHAPTER 04 OF 10  //  8-LAYER GROWTH ARCHITECTURE');
+  y += 8;
+  drawChapterBadge(doc, 12, y, 'CHAPTER 04 OF 08  //  8 LAYER GROWTH ARCHITECTURE');
   y += 6;
   doc.setFont('helvetica', 'bold');
-  doc.setFontSize(14);
+  doc.setFontSize(15);
   doc.setTextColor(...COLORS.cream);
-  doc.text('WHY HALF A SYSTEM LOSES MONEY (YOUR STACK SELECTIONS)', 12, y);
+  doc.text('WHY HALF A SYSTEM LOSES MONEY (CORE GROWTH SERVICES)', 12, y);
   y += 5;
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(8.2);
+  doc.setTextColor(...COLORS.mutedLight);
+  doc.text(
+    'All 8 connected growth services below work together inside your monthly partnership scope:',
+    12,
+    y,
+  );
+  y += 6;
 
   const burgerColW = (w - 28) / 2;
   config.burgerIngredients.forEach((ing, idx) => {
     const col = idx % 2;
     const row = Math.floor(idx / 2);
     const bx = 12 + col * (burgerColW + 4);
-    const by = y + row * 12;
+    const by = y + row * 24;
     const isSelected = selectedIngredientIds.includes(ing.id);
 
     doc.setFillColor(...(isSelected ? COLORS.tealDark : COLORS.panelDark));
     doc.setDrawColor(...(isSelected ? COLORS.gold : ([50, 50, 50] as RgbTuple)));
-    doc.rect(bx, by, burgerColW, 10.5, 'FD');
+    doc.rect(bx, by, burgerColW, 21.5, 'FD');
 
     doc.setFont('courier', 'bold');
     doc.setFontSize(6.8);
     doc.setTextColor(...(isSelected ? COLORS.gold : COLORS.mutedLight));
     doc.text(
-      `${isSelected ? '[ACTIVE]' : '[RECOMMENDED]'} ${ing.culinaryName.toUpperCase()}`,
-      bx + 2.5,
-      by + 4,
+      `${isSelected ? '[ACTIVE]' : '[INCLUDED]'} ${ing.culinaryName.toUpperCase()}`,
+      bx + 3,
+      by + 4.8,
     );
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(8);
+    doc.setFontSize(8.5);
     doc.setTextColor(...COLORS.cream);
-    doc.text(ing.marketingDiscipline, bx + 2.5, by + 8.2);
+    doc.text(ing.marketingDiscipline, bx + 3, by + 9.4);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(7);
+    doc.setTextColor(...COLORS.ivory);
+    doc.text(doc.splitTextToSize(ing.businessBenefit, burgerColW - 6), bx + 3, by + 13.8);
   });
 
-  y += 52;
-  drawChapterBadge(doc, 12, y, 'CHAPTER 05 OF 10  //  PRODUCTION & 4-PLATFORM DISTRIBUTION BLITZ');
-  y += 6;
-  doc.setFillColor(...COLORS.teal);
-  doc.rect(12, y, w - 24, 34, 'F');
-  doc.setDrawColor(...COLORS.gold);
-  doc.rect(12, y, w - 24, 34);
-
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(12);
-  doc.setTextColor(...COLORS.cream);
-  doc.text('ONE PLANNED MONTHLY SHOOT = 8 REELS + 12 STATICS -> UP TO 32 PLACEMENTS', 16, y + 7);
-  doc.setFont('helvetica', 'normal');
-  doc.setFontSize(8);
-  doc.setTextColor(...COLORS.ivory);
-  const platLines = doc.splitTextToSize(
-    '• Instagram: Primary craving showcase, carousel statics & Maskan geo-tags.\n' +
-      '• Facebook: Karachi family reach & direct clickable order menu links.\n' +
-      '• TikTok: 0.4s cheese-pull hook cuts built for campus cravings & shares.\n' +
-      '• YouTube Shorts: Search-indexed ("Best cheeseburger in Gulshan Karachi") discovery.',
-    w - 32,
-  );
-  doc.text(platLines, 16, y + 13);
-
   // =========================================================================
-  // PAGE 3: CH 06 FUNNEL, CH 07 SEARCH/REVIEWS, CH 08 BUZZ, CH 09 ROADMAP
+  // PAGE 3: CH 05 SEARCH/REVIEWS, CH 06 BUZZ/SPECIALS, CH 07 ROADMAP
   // =========================================================================
   doc.addPage();
   drawLightPageShell(doc, 3, totalPages, config, rexLogoData);
 
   y = 22;
-  drawChapterBadge(doc, 12, y, 'CHAPTER 06 OF 10  //  CONVERSION FUNNEL & UNIT ECONOMICS', false);
-  y += 6;
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(15);
-  doc.setTextColor(...COLORS.charcoal);
-  doc.text("VIEWS DON'T PAY KITCHEN RENT. ORDERS DO.", 12, y);
-  y += 5;
-
-  const funnelSteps = [
-    { name: '1. DISCOVER', txt: 'Geo-ads & Gulshan Maps capture hungry buyers first.' },
-    { name: '2. CRAVE', txt: 'Macro cheese-pull reels + margin-checked bundles.' },
-    { name: '3. TRUST', txt: 'Founder series, food vloggers & fresh 5-star reviews.' },
-    { name: '4. CONVERT', txt: 'Meta Pixel/CAPI + 2-tap mobile ordering checkout.' },
-    { name: '5. REPEAT', txt: 'Retargeting + Cheese Drop alerts lift repeat revenue.' },
-  ];
-  const fW = (w - 32) / 5;
-  funnelSteps.forEach((fs, idx) => {
-    const fx = 12 + idx * (fW + 2);
-    doc.setFillColor(...COLORS.charcoal);
-    doc.rect(fx, y, fW, 22, 'F');
-    doc.setFont('courier', 'bold');
-    doc.setFontSize(7.2);
-    doc.setTextColor(...COLORS.gold);
-    doc.text(fs.name, fx + 2, y + 5);
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(6.8);
-    doc.setTextColor(...COLORS.ivory);
-    doc.text(doc.splitTextToSize(fs.txt, fW - 4), fx + 2, y + 9.5);
-  });
-
-  y += 28;
-  drawChapterBadge(doc, 12, y, 'CHAPTER 07 OF 10  //  SEARCH, GOOGLE MAPS & WEBSITE CONVERSION', false);
+  drawChapterBadge(doc, 12, y, 'CHAPTER 05 OF 08  //  SEARCH, GOOGLE MAPS & WEBSITE CONVERSION', false);
   y += 6;
   doc.setFillColor(...COLORS.white);
   doc.setDrawColor(...COLORS.charcoal);
-  doc.rect(12, y, w - 24, 26, 'FD');
+  doc.rect(12, y, w - 24, 30, 'FD');
   doc.setFont('helvetica', 'bold');
-  doc.setFontSize(11);
+  doc.setFontSize(11.5);
   doc.setTextColor(...COLORS.teal);
-  doc.text('CAPTURE "BEST BURGERS NEAR MASKAN" BEFORE RIVALS TAKE THE CLICK', 16, y + 6.5);
+  doc.text('CAPTURE "BEST BURGERS NEAR MASKAN" BEFORE RIVALS TAKE THE CLICK', 16, y + 7);
   doc.setFont('helvetica', 'normal');
-  doc.setFontSize(7.8);
+  doc.setFontSize(8);
   doc.setTextColor(...COLORS.charcoal);
   doc.text(
     doc.splitTextToSize(
       `• Verified Baseline: ${config.storeProfile.address} | Maps: ${config.storeProfile.googleMapsRating} | Foodpanda: ${config.storeProfile.foodpandaRating} | ${config.storeProfile.operatingHoursNote}\n` +
-        '• In-store table QR cards turning happy dining tables into steady 5-star Google trust\n' +
-        '• 2-Tap mobile checkout care: best sellers & Smash Fix combos upfront, reducing DM friction & cart drop-off.',
+        '• In store table QR cards turning happy dining tables into steady 5 star Google trust\n' +
+        '• 2 Tap mobile checkout care: best sellers & Smash Fix combos upfront, reducing DM friction & cart drop off.',
       w - 32,
     ),
     16,
-    y + 11.5,
+    y + 12.5,
   );
 
-  y += 32;
-  drawChapterBadge(doc, 12, y, 'CHAPTER 08 OF 10  //  KARACHI BUZZ, SPECIALS MENU & LOYALTY', false);
+  y += 37;
+  drawChapterBadge(doc, 12, y, 'CHAPTER 06 OF 08  //  KARACHI BUZZ, SPECIALS MENU & LOYALTY', false);
   y += 6;
   const spW = (w - 28) / 2;
   config.specialsMenu.forEach((sp, idx) => {
     const col = idx % 2;
     const row = Math.floor(idx / 2);
     const sx = 12 + col * (spW + 4);
-    const sy = y + row * 17;
+    const sy = y + row * 19;
     const chosen = selectedCampaignIds.includes(sp.id);
 
     doc.setFillColor(...(chosen ? COLORS.charcoal : COLORS.white));
     doc.setDrawColor(...(chosen ? COLORS.gold : COLORS.charcoal));
-    doc.rect(sx, sy, spW, 15.2, 'FD');
+    doc.rect(sx, sy, spW, 17, 'FD');
     doc.setFont('courier', 'bold');
-    doc.setFontSize(7.5);
+    doc.setFontSize(7.6);
     doc.setTextColor(...(chosen ? COLORS.gold : COLORS.teal));
-    doc.text(`${chosen ? '[SELECTED] ' : ''}${sp.name}`, sx + 3, sy + 5);
+    doc.text(`${chosen ? '[SELECTED] ' : ''}${sp.name}`, sx + 3, sy + 5.2);
     doc.setFont('helvetica', 'normal');
-    doc.setFontSize(7);
+    doc.setFontSize(7.1);
     doc.setTextColor(...(chosen ? COLORS.ivory : COLORS.charcoal));
-    doc.text(doc.splitTextToSize(`${sp.concept} (${sp.marginNote})`, spW - 6), sx + 3, sy + 9);
+    doc.text(doc.splitTextToSize(`${sp.concept} (${sp.marginNote})`, spW - 6), sx + 3, sy + 9.4);
   });
 
-  y += 39;
-  drawChapterBadge(doc, 12, y, 'CHAPTER 09 OF 10  //  6-MONTH COMPOUNDING EXECUTION ROADMAP', false);
+  y += 45;
+  drawChapterBadge(doc, 12, y, 'CHAPTER 07 OF 08  //  6 MONTH COMPOUNDING EXECUTION ROADMAP', false);
   y += 6;
 
   config.roadmap.forEach((rm) => {
     doc.setFillColor(...COLORS.white);
     doc.setDrawColor(190, 185, 175);
-    doc.rect(12, y, w - 24, 15.5, 'FD');
+    doc.rect(12, y, w - 24, 17.5, 'FD');
     doc.setFillColor(...COLORS.teal);
-    doc.rect(12, y, 28, 15.5, 'F');
+    doc.rect(12, y, 28, 17.5, 'F');
 
     doc.setFont('courier', 'bold');
     doc.setFontSize(8);
     doc.setTextColor(...COLORS.gold);
-    doc.text(rm.label.toUpperCase(), 26, y + 6.8, { align: 'center' });
+    doc.text(rm.label.toUpperCase(), 26, y + 7.2, { align: 'center' });
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(7);
     doc.setTextColor(...COLORS.cream);
-    doc.text(doc.splitTextToSize(rm.title, 24), 26, y + 11, { align: 'center' });
+    doc.text(doc.splitTextToSize(rm.title, 24), 26, y + 11.8, { align: 'center' });
 
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(8.2);
     doc.setTextColor(...COLORS.charcoal);
-    doc.text(doc.splitTextToSize(rm.objective, w - 70), 43, y + 5.2);
+    doc.text(doc.splitTextToSize(rm.objective, w - 70), 43, y + 5.8);
 
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(7.2);
@@ -698,110 +644,114 @@ export async function generateProposalPdf(
     doc.text(
       doc.splitTextToSize(`Benefit: ${rm.businessBenefit} | Relief: ${rm.ownerBenefit}`, w - 70),
       43,
-      y + 11.2,
+      y + 12.2,
     );
 
-    y += 17;
+    y += 19.2;
   });
 
   // =========================================================================
-  // PAGE 4: CH 10 INVESTMENT (PKR 350,000), DELIVERABLES & CLICKABLE CTAS
+  // PAGE 4: CH 08 INVESTMENT (PKR 350,000), SINGLE COLUMN DELIVERABLES & CTAS
   // =========================================================================
   doc.addPage();
   drawDarkPageShell(doc, 4, totalPages, config, rexLogoData);
 
   y = 22;
-  drawChapterBadge(doc, 12, y, 'CHAPTER 10 OF 10  //  THE GROWTH MENU & PRIORITY BOOKING');
+  drawChapterBadge(doc, 12, y, 'CHAPTER 08 OF 08  //  THE GROWTH MENU & PRIORITY BOOKING');
   y += 6;
 
-  // Big Headline + PKR 350,000 Quotation Box
   doc.setFont('helvetica', 'bold');
-  doc.setFontSize(17);
+  doc.setFontSize(15.5);
   doc.setTextColor(...COLORS.cream);
-  doc.text('LESS THAN ONE JUNIOR TEAM. ONE COMPLETE ENGINE.', 12, y);
+  doc.text('YOUR COMPLETE GROWTH ENGINE. ONE CLEAR MONTHLY INVESTMENT.', 12, y);
   y += 5;
 
   doc.setFillColor(...COLORS.teal);
   doc.setDrawColor(...COLORS.gold);
   doc.setLineWidth(0.7);
-  doc.rect(12, y, w - 24, 24, 'FD');
+  doc.rect(12, y, w - 24, 22, 'FD');
   doc.setLineWidth(0.2);
 
   doc.setFont('courier', 'bold');
   doc.setFontSize(8);
   doc.setTextColor(...COLORS.gold);
-  doc.text('CONFIRMED MONTHLY GROWTH PARTNERSHIP RETAINER', 16, y + 6.5);
+  doc.text('CONFIRMED MONTHLY GROWTH PARTNERSHIP RETAINER', 16, y + 6);
   doc.setFont('helvetica', 'bold');
-  doc.setFontSize(22);
+  doc.setFontSize(21);
   doc.setTextColor(...COLORS.white);
-  doc.text(`${formatPkr(config.commercial.baseRetainerPkr)} / month`, 16, y + 15.5);
+  doc.text(`${formatPkr(config.commercial.baseRetainerPkr)} / month`, 16, y + 14.5);
   doc.setFont('helvetica', 'normal');
-  doc.setFontSize(8);
+  doc.setFontSize(7.8);
   doc.setTextColor(...COLORS.cream);
   doc.text(
-    'Replaces videographer + editor + designer + media buyer + SEO specialist. Paid ad spend billed directly to Meta/Google.',
+    'Full strategy + production + media buying + local SEO team. Paid ad spend billed directly to Meta/Google.',
     16,
-    y + 20.8,
+    y + 19.5,
   );
 
-  y += 30;
+  y += 27;
 
-  // 16 Included Monthly Deliverables (2 columns)
+  // Main Split: Left = 16 Included Monthly Deliverables (Single Column), Right = Exclusions + Order Your Growth
+  const leftW = 108;
+  const rightW = w - 24 - leftW - 4;
+  const rightX = 12 + leftW + 4;
+  const splitH = 152;
+
+  // Left: Single Column 16 Monthly Deliverables
   doc.setFillColor(...COLORS.ivory);
-  doc.rect(12, y, w - 24, 58, 'F');
+  doc.rect(12, y, leftW, splitH, 'F');
   doc.setFont('courier', 'bold');
   doc.setFontSize(8.5);
   doc.setTextColor(...COLORS.teal);
-  doc.text('16 INCLUDED MONTHLY DELIVERABLES', 16, y + 6);
+  doc.text('16 INCLUDED MONTHLY DELIVERABLES', 16, y + 6.5);
 
-  const delW = (w - 36) / 2;
   config.commercial.deliverablesList.forEach((item, idx) => {
-    const col = idx < 8 ? 0 : 1;
-    const row = idx < 8 ? idx : idx - 8;
-    const dx = 16 + col * (delW + 4);
-    const dy = y + 12 + row * 5.6;
+    const dy = y + 13.5 + idx * 8.6;
     doc.setFont('courier', 'bold');
     doc.setFontSize(7.2);
     doc.setTextColor(...COLORS.teal);
-    doc.text(String(idx + 1).padStart(2, '0'), dx, dy);
+    doc.text(String(idx + 1).padStart(2, '0'), 16, dy);
     doc.setFont('helvetica', 'normal');
-    doc.setFontSize(7.5);
+    doc.setFontSize(7.6);
     doc.setTextColor(...COLORS.charcoal);
-    doc.text(doc.splitTextToSize(item, delW - 8)[0], dx + 6.5, dy);
+    doc.text(doc.splitTextToSize(item, leftW - 14)[0], 22.5, dy);
+    if (idx < config.commercial.deliverablesList.length - 1) {
+      doc.setDrawColor(215, 210, 200);
+      doc.line(16, dy + 2.4, 12 + leftW - 4, dy + 2.4);
+    }
   });
 
-  y += 63;
-
-  // Split: Exclusions + Live Order Ticket Selections
-  const halfW = (w - 28) / 2;
+  // Right Top: Exclusions
+  const exclH = 68;
   doc.setFillColor(...COLORS.panelDark);
   doc.setDrawColor(60, 60, 60);
-  doc.rect(12, y, halfW, 56, 'FD');
+  doc.rect(rightX, y, rightW, exclH, 'FD');
   doc.setFont('courier', 'bold');
   doc.setFontSize(8);
   doc.setTextColor(...COLORS.gold);
-  doc.text('TRANSPARENTLY EXCLUDED', 16, y + 6.5);
+  doc.text('TRANSPARENTLY EXCLUDED', rightX + 4, y + 6.5);
   doc.setFont('helvetica', 'normal');
-  doc.setFontSize(7.3);
+  doc.setFontSize(7.2);
   doc.setTextColor(...COLORS.ivory);
-  let ey = y + 12;
+  let ey = y + 12.5;
   config.commercial.exclusionsList.forEach((ex) => {
-    const lines = doc.splitTextToSize(`— ${ex}`, halfW - 8);
-    doc.text(lines, 16, ey);
-    ey += lines.length * 3.8 + 1.2;
+    const lines = doc.splitTextToSize(`• ${ex}`, rightW - 8);
+    doc.text(lines, rightX + 4, ey);
+    ey += lines.length * 3.8 + 1.8;
   });
 
-  // Priority Order Ticket
-  const tx = 12 + halfW + 4;
+  // Right Bottom: Order Your Growth (Direct Service Names Only)
+  const ticketY = y + exclH + 4;
+  const ticketH = splitH - exclH - 4;
   doc.setFillColor(...COLORS.cream);
   doc.setDrawColor(...COLORS.gold);
-  doc.rect(tx, y, halfW, 56, 'FD');
+  doc.rect(rightX, ticketY, rightW, ticketH, 'FD');
   doc.setFont('courier', 'bold');
   doc.setFontSize(8);
   doc.setTextColor(...COLORS.teal);
-  doc.text('PRIORITY ORDER TICKET SELECTIONS', tx + 4, y + 6.5);
+  doc.text('ORDER YOUR GROWTH SUMMARY', rightX + 4, ticketY + 6.5);
 
-  const selectedIngNames = config.burgerIngredients
+  const selectedServiceNames = config.burgerIngredients
     .filter((i) => selectedIngredientIds.includes(i.id))
     .map((i) => i.marketingDiscipline);
   const selectedSpecialNames = config.specialsMenu
@@ -809,45 +759,54 @@ export async function generateProposalPdf(
     .map((c) => c.name);
   const selectedOptNames = config.commercial.optionalRequirements
     .filter((o) => selectedOptionalIds.includes(o.id))
-    .map((o) => `${o.title} (${o.configuredPricePkr !== null ? formatPkr(o.configuredPricePkr) : 'Custom quotation required.'})`);
+    .map(
+      (o) =>
+        `${o.title} (${
+          o.configuredPricePkr !== null ? formatPkr(o.configuredPricePkr) : 'Custom quotation required'
+        })`,
+    );
 
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(7.5);
   doc.setTextColor(...COLORS.charcoal);
-  doc.text(`Growth Burger Priorities (${selectedIngNames.length}/8):`, tx + 4, y + 12.5);
+  doc.text(`Selected Core Services (${selectedServiceNames.length}/8):`, rightX + 4, ticketY + 12.5);
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(7);
-  const ingSummary = doc.splitTextToSize(
-    selectedIngNames.length > 0 ? selectedIngNames.join(', ') : 'Full 8-layer stack recommended',
-    halfW - 8,
+  const srvSummary = doc.splitTextToSize(
+    selectedServiceNames.length > 0
+      ? selectedServiceNames.join(', ')
+      : 'All 8 core growth services included',
+    rightW - 8,
   );
-  doc.text(ingSummary, tx + 4, y + 16.5);
+  doc.text(srvSummary, rightX + 4, ticketY + 16.5);
 
-  let ty = y + 16.5 + ingSummary.length * 3.6 + 2;
+  let ty = ticketY + 16.5 + srvSummary.length * 3.6 + 3;
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(7.5);
-  doc.text(`Selected Specials (${selectedSpecialNames.length}):`, tx + 4, ty);
+  doc.text(`Selected Campaign Tracks (${selectedSpecialNames.length}):`, rightX + 4, ty);
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(7);
   const spSummary = doc.splitTextToSize(
     selectedSpecialNames.length > 0 ? selectedSpecialNames.join(', ') : 'None selected yet',
-    halfW - 8,
+    rightW - 8,
   );
-  doc.text(spSummary, tx + 4, ty + 3.8);
+  doc.text(spSummary, rightX + 4, ty + 3.8);
 
-  ty += 3.8 + spSummary.length * 3.6 + 2;
+  ty += 3.8 + spSummary.length * 3.6 + 3;
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(7.5);
-  doc.text(`Optional Add-Ons (${selectedOptNames.length}):`, tx + 4, ty);
+  doc.text(`Optional Add Ons (${selectedOptNames.length}):`, rightX + 4, ty);
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(7);
   const optSummary = doc.splitTextToSize(
-    selectedOptNames.length > 0 ? selectedOptNames.join('; ') : 'None selected (Custom quotation required if added)',
-    halfW - 8,
+    selectedOptNames.length > 0
+      ? selectedOptNames.join('; ')
+      : 'None selected (Custom quotation required if added)',
+    rightW - 8,
   );
-  doc.text(optSummary, tx + 4, ty + 3.8);
+  doc.text(optSummary, rightX + 4, ty + 3.8);
 
-  y += 62;
+  y += splitH + 5;
 
   // Clickable Action Hyperlink Hub
   doc.setFillColor(...COLORS.black);
@@ -857,18 +816,17 @@ export async function generateProposalPdf(
   doc.setFont('courier', 'bold');
   doc.setFontSize(8.5);
   doc.setTextColor(...COLORS.gold);
-  doc.text('NEXT STEPS — CLICK ANY LINK BELOW TO LOCK MONTH 1 PRODUCTION:', 16, y + 7);
+  doc.text('NEXT STEPS · CLICK ANY LINK BELOW TO LOCK MONTH 1 PRODUCTION:', 16, y + 7);
 
   const shortMailBody = encodeURIComponent(
-    `Hi Rex Media, we reviewed the 10-chapter ${config.proposalName} (${formatPkr(config.commercial.baseRetainerPkr)}/mo) for ${config.clientName} and want to lock Month 1 production.`,
+    `Hi Rex Media, we reviewed the 8 chapter ${config.proposalName} (${formatPkr(config.commercial.baseRetainerPkr)}/mo) for ${config.clientName} and want to lock Month 1 production.`,
   );
   const mailtoLink = `mailto:${config.agency.email}?subject=${encodeURIComponent(
-    `${config.clientName} x ${config.agency.name} — Month 1 Growth Plan`,
+    `${config.clientName} x ${config.agency.name} · Month 1 Growth Plan`,
   )}&body=${shortMailBody}`;
   const whatsappLink = `${config.agency.whatsappUrl}?text=${shortMailBody}`;
 
   const ctaW = (w - 36) / 2;
-  // Button 1: WhatsApp Meeting
   doc.setFillColor(...COLORS.gold);
   doc.rect(16, y + 11, ctaW, 11, 'F');
   doc.setFont('helvetica', 'bold');
@@ -877,7 +835,6 @@ export async function generateProposalPdf(
   doc.text('BOOK VIA WHATSAPP (+92310290090)', 16 + ctaW / 2, y + 17.8, { align: 'center' });
   doc.link(16, y + 11, ctaW, 11, { url: whatsappLink });
 
-  // Button 2: Email Rex Media
   doc.setFillColor(...COLORS.teal);
   doc.rect(20 + ctaW, y + 11, ctaW, 11, 'F');
   doc.setTextColor(...COLORS.white);
@@ -886,7 +843,6 @@ export async function generateProposalPdf(
   });
   doc.link(20 + ctaW, y + 11, ctaW, 11, { url: mailtoLink });
 
-  // Hyperlink rows
   doc.setFont('courier', 'normal');
   doc.setFontSize(8);
   doc.setTextColor(...COLORS.ivory);
@@ -923,12 +879,12 @@ export async function generateProposalPdf(
   doc.setTextColor(...COLORS.mutedLight);
   doc.text(
     'Note: This PDF proposal is an exploratory planning document and not a legally binding agreement. Generated ' +
-      new Date().toISOString().slice(0, 10) +
+      formatReadableDate() +
       '.',
     16,
     y + 48.5,
   );
 
-  void CHAPTERS; // keeps explicit sync awareness
+  void CHAPTERS;
   doc.save(`${config.slug}-rex-media-growth-proposal.pdf`);
 }

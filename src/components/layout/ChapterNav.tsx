@@ -86,7 +86,7 @@ export const ChapterNav: React.FC<ChapterNavProps> = ({
             className="hidden lg:flex items-center gap-6 text-xs font-mono uppercase tracking-[0.12em] text-[#F0EDE5]/75"
           >
             <span className="text-[#FFCA28] whitespace-nowrap shrink-0">
-              CH {currentChapter.number} / 10 · {currentChapter.shortTitle}
+              CH {currentChapter.number} / 08 · {currentChapter.shortTitle}
             </span>
             <button
               type="button"
@@ -100,18 +100,18 @@ export const ChapterNav: React.FC<ChapterNavProps> = ({
               onClick={() => jumpTo('ch-04')}
               className="hover:text-[#FFCA28] transition-colors whitespace-nowrap shrink-0 cursor-pointer py-1.5"
             >
-              3D Burger
+              3D Stack
             </button>
             <button
               type="button"
-              onClick={() => jumpTo('ch-06')}
+              onClick={() => jumpTo('ch-05')}
               className="hover:text-[#FFCA28] transition-colors whitespace-nowrap shrink-0 cursor-pointer py-1.5"
             >
-              PKR Simulator
+              Search &amp; Web
             </button>
             <button
               type="button"
-              onClick={() => jumpTo('ch-10')}
+              onClick={() => jumpTo('ch-08')}
               className="hover:text-[#FFCA28] transition-colors whitespace-nowrap shrink-0 cursor-pointer py-1.5"
             >
               Investment
@@ -142,12 +142,12 @@ export const ChapterNav: React.FC<ChapterNavProps> = ({
             >
               <Menu className="w-4 h-4" />
               <span className="sm:hidden">Menu</span>
-              <span className="hidden sm:inline">10 Chapters</span>
+              <span className="hidden sm:inline">8 Chapters</span>
             </button>
 
             <button
               type="button"
-              onClick={() => jumpTo('ch-10')}
+              onClick={() => jumpTo('ch-08')}
               className="hidden sm:inline-flex items-center px-3.5 md:px-4 min-h-[40px] bg-[#FFCA28] text-[#121212] text-xs font-bold uppercase tracking-wider hover:bg-[#FF9F1C] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               Claim Growth Plan
@@ -302,7 +302,7 @@ export const ChapterNav: React.FC<ChapterNavProps> = ({
               </button>
               <button
                 type="button"
-                onClick={() => jumpTo('ch-10')}
+                onClick={() => jumpTo('ch-08')}
                 className="px-4 min-h-[40px] bg-[#004643] text-[#F0EDE5] font-mono text-xs uppercase tracking-wider hover:bg-[#005a56] cursor-pointer"
               >
                 Order Your Growth

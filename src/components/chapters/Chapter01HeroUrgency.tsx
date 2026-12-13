@@ -16,19 +16,19 @@ interface Chapter01HeroUrgencyProps {
 const IMMEDIATE_GAINS = [
   {
     label: 'Stop Idle Tables',
-    detail: '20 original assets & up to 32 multi-platform reels/month keep One Cheese Away top-of-mind before dinner rush.',
+    detail: '20 original assets & up to 32 multi platform reels/month keep One Cheese Away top of mind before dinner rush.',
   },
   {
     label: 'Reclaim Lost Local Demand',
-    detail: 'Geo-fenced Meta Ads, Google Maps & AI Search capture Maskan and Gulshan buyers actively hunting burgers tonight.',
+    detail: 'Geo fenced Meta Ads, Google Maps & AI Search capture Maskan and Gulshan buyers actively hunting burgers tonight.',
   },
   {
     label: 'Protect Kitchen Margin',
-    detail: 'Margin-checked bundles raise average ticket size instead of margin-killing blanket delivery-app discounts.',
+    detail: 'Margin checked bundles raise average ticket size instead of margin killing blanket delivery app discounts.',
   },
   {
     label: 'Zero Daily Owner Burnout',
-    detail: 'One planned monthly shoot replaces daily filming chaos, inbox scrambling, and ad-hoc post boosting.',
+    detail: 'One planned monthly shoot replaces daily filming chaos, inbox scrambling, and ad hoc post boosting.',
   },
 ];
 
@@ -59,7 +59,7 @@ export const Chapter01HeroUrgency: React.FC<Chapter01HeroUrgencyProps> = ({
     <section
       id="ch-01"
       ref={sectionRef}
-      aria-label="Chapter 01: The Urgent Wake-Up"
+      aria-label="Chapter 01: The Urgent Wake Up"
       className="relative min-h-[100dvh] md:min-h-[780px] lg:min-h-screen w-full bg-[#101010] text-[#F0EDE5] overflow-hidden border-b border-[#F0EDE5]/10"
     >
       {/* Background 3D Studio Burger */}
@@ -87,7 +87,7 @@ export const Chapter01HeroUrgency: React.FC<Chapter01HeroUrgencyProps> = ({
             />
             <div className="min-w-0">
               <p className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.16em] text-[#FFCA28]">
-                Chapter 01 of 10 · The Urgent Wake-Up
+                Chapter 01 of 08 · The Urgent Wake Up
               </p>
               <p className="text-xs text-[#F0EDE5]/70 truncate">
                 {config.clientName} × {config.agency.name} · {config.location}
@@ -115,14 +115,14 @@ export const Chapter01HeroUrgency: React.FC<Chapter01HeroUrgencyProps> = ({
 
           <div className="space-y-2.5 sm:space-y-3 text-sm sm:text-base text-[#F0EDE5]/85 max-w-xl leading-relaxed mb-6">
             <p>
-              Right now across Gulshan-e-Iqbal and Maskan, diners craving melted cheddar and seared smash patties are scrolling Instagram, TikTok, and Google Maps. Without an active conversion engine,{' '}
+              Right now across Gulshan e Iqbal and Maskan, diners craving melted cheddar and seared smash patties are scrolling Instagram, TikTok, and Google Maps. Without an active conversion engine,{' '}
               <strong className="text-[#FFF4DE]">
                 Burger Lab, Burger O&apos;Clock, Builder Burger, Delizia, and OPTP
               </strong>{' '}
-              capture that appetite first—every single night you stay quiet.
+              capture that appetite first, every single night you stay quiet.
             </p>
             <p className="text-xs sm:text-sm text-[#F0EDE5]/75">
-              You don&apos;t have a food quality problem—your 170K-view reel proves it. You have a{' '}
+              You don&apos;t have a food quality problem. Your 170K view reel proves it. You have a{' '}
               <strong className="text-[#FFCA28]">consistency, conversion, and search gap</strong>{' '}
               that silently leaks daily orders. {config.agency.name} plugs all three in one complete growth system.
             </p>

@@ -278,7 +278,7 @@ export function createDeliveryLabelTexture(maxAnisotropy: number): THREE.CanvasT
   ctx.font = 'bold 24px sans-serif';
   ctx.fillText('TO: ONE CHEESE AWAY', 28, 92);
   ctx.font = '18px monospace';
-  ctx.fillText('MASKAN, GULSHAN-E-IQBAL, KARACHI', 28, 124);
+  ctx.fillText('MASKAN, GULSHAN E IQBAL, KARACHI', 28, 124);
   ctx.fillStyle = '#004643';
   ctx.font = 'bold 16px monospace';
   ctx.fillText('STATUS: READY TO UNBOX', 28, 158);
