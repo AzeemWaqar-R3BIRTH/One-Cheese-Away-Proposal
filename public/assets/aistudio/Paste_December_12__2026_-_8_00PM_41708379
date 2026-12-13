@@ -1,0 +1,1464 @@
+# PROJECT: REX UNFOLD — THE INTERACTIVE PROPOSAL EXPERIENCE
+
+Act as an award-winning creative director, senior frontend engineer, Three.js developer, motion designer, UX designer, sound designer and digital marketing strategist.
+
+Build a fully functional, production-quality, immersive 3D interactive marketing proposal website for Rex Media's prospective client, One Cheese Away.
+
+Do not simply generate a design concept, wireframe, mockup or development plan. Build the actual working website with complete source code, functional interactions, animations, sound effects and responsive layouts.
+
+The website itself must demonstrate Rex Media's creative, technical and marketing capabilities.
+
+## 1. Project Identity
+
+System name: Rex Unfold
+
+System tagline: The Interactive Proposal Experience.
+
+Agency: Rex Media
+
+Agency tagline: Strategy. Creativity. Digital Growth.
+
+Agency website: https://rexmedia.ae
+
+Agency Instagram: https://www.instagram.com/rexmedia.ae/
+
+Agency Linktree: https://linktr.ee/rexmedia.ae
+
+Client: One Cheese Away
+
+Industry: Food & Beverage
+
+Location: Maskan, Gulshan-e-Iqbal, Karachi, Pakistan.
+
+Client Instagram: https://www.instagram.com/onecheeseaway/
+
+Client website: https://www.onecheeseaway.com
+
+Personalized proposal name: The Growth Menu
+
+Main headline:
+
+ONE CHEESE AWAY FROM SOMETHING BIG.
+
+Secondary headline:
+
+Let's Turn Cravings Into Customers.
+
+The website is a personalized business proposal, not a restaurant ordering website or a generic digital marketing agency website.
+
+## 2. Non-Negotiable Design Requirements
+
+The website must look handcrafted by an experienced creative studio.
+
+Take inspiration from the quality of Awwwards-winning websites, immersive Bruno Simon-style 3D experiences, Apple product storytelling, premium food commercials and high-end interactive brand campaigns.
+
+Do not directly copy any existing website.
+
+Absolutely avoid:
+
+- Generic AI-generated website aesthetics.
+- Repetitive rounded cards.
+- Excessive pill-shaped buttons.
+- Purple and blue gradients.
+- Generic SaaS dashboards.
+- Unnecessary glassmorphism.
+- Generic stock illustrations.
+- Emoji-based visual design.
+- Cartoonish burgers.
+- Excessive glowing effects.
+- Uniform card grids throughout the website.
+- Repetitive section layouts.
+- Generic corporate copywriting.
+- Fake testimonials.
+- Fabricated statistics.
+- Placeholder interactions that do nothing.
+- Cheap-looking confetti effects.
+- Animations that interfere with reading.
+- Excessively long loading screens.
+
+Use intentional asymmetrical compositions, oversized editorial typography, layered photography, physical textures, strong art direction, cinematic camera movements and custom-designed interactive elements.
+
+Every chapter must have a distinct visual identity while belonging to the same cohesive experience.
+
+The website should feel like an interactive short film combined with a premium personalized sales presentation.
+
+## 3. Brand Identity
+
+Rex Media official colors:
+
+- Dark teal: #004643
+- Warm ivory: #F0EDE5
+- Black: #000000
+
+One Cheese Away inspired colors:
+
+- Cheese yellow: #FFCA28
+- Orange: #FF9F1C
+- Charcoal: #121212
+- Warm cream: #FFF4DE
+
+The client colors are approximate and should be refined using supplied brand assets.
+
+Use One Cheese Away's yellow and black identity throughout the food-related experience.
+
+Use Rex Media's teal and ivory identity for strategic, commercial and agency-related sections.
+
+Preserve the original Rex Media dinosaur logo exactly as provided.
+
+Do not redraw, distort, regenerate or modify the original dinosaur silhouette.
+
+Use supplied client logos, photographs and videos wherever available.
+
+## 4. Technical Architecture
+
+Build using a modern, exportable frontend architecture.
+
+Preferred stack:
+
+- React
+- TypeScript
+- Vite
+- Three.js
+- React Three Fiber
+- React Three Drei
+- GSAP
+- GSAP ScrollTrigger
+- Lenis smooth scrolling
+- Web Audio API
+- HTML Canvas
+- CSS 3D transforms
+- SVG
+- Framer Motion or Motion where appropriate
+
+Use free and open-source dependencies where possible.
+
+Do not require:
+
+- Framer website hosting.
+- Paid website builders.
+- Paid animation subscriptions.
+- Paid AI APIs.
+- Gemini API calls at runtime.
+- Paid databases.
+- Paid 3D asset subscriptions.
+- Mandatory backend infrastructure.
+
+The complete experience should be capable of running as a static frontend after building.
+
+Provide a standard package.json, source files, public assets directory, README and production build instructions.
+
+The website must be deployable on an appropriate free static hosting tier, subject to hosting limits and commercial-use terms.
+
+Do not disturb Rex Media's existing Framer website or Zoho Mail configuration.
+
+Organize the application into reusable components so future proposals can be created using the same Rex Unfold system.
+
+## 5. Reusable Proposal Engine
+
+Create a centralized client configuration file containing:
+
+- Client name
+- Client slug
+- Client logo
+- Brand colors
+- Contact details
+- Social links
+- Business statistics
+- Competitor statistics
+- Service descriptions
+- Monthly deliverables
+- Pricing
+- Portfolio media
+- Sound settings
+- Chapter configuration
+- Campaign concepts
+- Optional service pricing
+
+Use a configuration-driven architecture.
+
+The system should eventually support:
+
+- pitch.rexmedia.ae/onecheeseaway
+- pitch.rexmedia.ae/greenhouse
+- pitch.rexmedia.ae/feen
+- pitch.rexmedia.ae/gohar
+
+Each client must have its own personality, branding, content and industry-specific interactive experience.
+
+Do not make every future proposal look identical.
+
+# THE COMPLETE INTERACTIVE EXPERIENCE
+
+## CHAPTER 00 — THE LOADING EXPERIENCE
+
+Create a lightweight cinematic preloader.
+
+Show the original Rex Media dinosaur logo against a black background.
+
+Animate the loading progress using a custom cheese-yellow progress indicator.
+
+Display short loading messages:
+
+Preparing your growth recipe...
+
+Heating up the strategy...
+
+Adding the final ingredients...
+
+Transition into:
+
+Your special delivery has arrived.
+
+Use actual asset-loading progress where practical.
+
+Include a skip option if loading takes too long.
+
+Do not force the visitor to wait for an arbitrary duration.
+
+## CHAPTER 01 — SPECIAL DELIVERY
+
+Create a realistic, interactive 3D burger takeaway box in the center of the screen.
+
+The box should have:
+
+- Branded yellow and black packaging.
+- Realistic cardboard material.
+- Visible paper texture.
+- Natural shadows.
+- Subtle environmental reflections.
+- Printed One Cheese Away branding.
+- A personalized Rex Media delivery label.
+- A physical-looking lid and hinge.
+
+Use Three.js to create a genuinely interactive 3D object.
+
+The visitor should be able to:
+
+- Rotate the box using mouse movement or touch.
+- Inspect it from different angles.
+- Click or tap the packaging.
+- Drag the lid open.
+- Press an alternative accessible opening button.
+
+Display:
+
+SPECIAL DELIVERY FOR ONE CHEESE AWAY
+
+Prepared exclusively by Rex Media.
+
+Primary button:
+
+UNBOX YOUR FUTURE
+
+When activated:
+
+1. Play a subtle packaging sound.
+2. Animate the lid opening.
+3. Move the camera toward the box.
+4. Reveal a premium personalized invitation inside.
+5. Animate the invitation emerging from the packaging.
+6. Transition seamlessly into the main proposal.
+
+Use cinematic lighting and realistic physics-inspired movement.
+
+Do not make the box look like a basic yellow cube.
+
+## CHAPTER 02 — HUNGRY FOR GROWTH?
+
+Create a full-screen cinematic hero experience.
+
+Show a premium cheeseburger suspended in a dark studio environment.
+
+Use a realistic 3D model if an appropriate asset is supplied. Otherwise create the highest-quality procedural representation possible and clearly separate it from actual client product photography.
+
+Animate the burger layers subtly separating as the user scrolls.
+
+Use:
+
+- Cinematic depth of field where performance permits.
+- Floating sesame seeds.
+- Subtle steam particles.
+- Realistic shadows.
+- Cheese-inspired material effects.
+- Mouse-responsive camera movement.
+- Slow camera rotation.
+- Dramatic lighting.
+- Scroll-controlled composition changes.
+
+Display oversized typography:
+
+ONE CHEESE AWAY
+
+FROM SOMETHING BIG.
+
+Reveal:
+
+You've already captured attention.
+
+Now let's turn that attention into consistent business growth.
+
+Introduce Rex Media as a strategic growth partner rather than a content supplier.
+
+## CHAPTER 03 — YOUR BRAND RECEIPT
+
+Create a realistic restaurant receipt emerging from an animated receipt printer.
+
+As the user scrolls, the receipt should physically unroll.
+
+Include subtle receipt printing sound effects when audio is enabled.
+
+Display the following supplied Instagram profile snapshot:
+
+- Followers: 4,701
+- Posts: 484
+- Following: 6
+
+Snapshot date: 11 December 2026.
+
+Previously reported approximate screenshot-based reel sample:
+
+- Readable reels: 69
+- Combined views: approximately 1.27 million
+- Average views: approximately 18,422
+- Median views: approximately 3,661
+- Highest-performing reel: 170,000 views
+- Reels exceeding 10,000 views: 25
+- Reels exceeding 50,000 views: 8
+
+View distribution:
+
+- Below 3,000 views: 31 reels
+- 3,000–10,000 views: 13 reels
+- 10,000–50,000 views: 17 reels
+- Above 50,000 views: 8 reels
+
+Top-performing content:
+
+- DHA branch opening: 170K
+- Burger close-up: 144K
+- In-car cheesy food experience: 132K
+- Food variety showcase: 95.4K
+- Cheesy Dream creator content: 71K
+- Burger showcase: 59.9K
+- Burger product reel: 55.3K
+- Brand logo showcase: 51.2K
+
+Use animated counters, custom data visualizations and clickable performance insights.
+
+Label these figures as preliminary screenshot-based estimates requiring verification.
+
+Do not fabricate private Instagram Insights, historical follower growth, paid versus organic performance or date-based analytics.
+
+Highlight the difference between average and median performance.
+
+Main strategic conclusion:
+
+The brand has demonstrated the ability to attract substantial attention. The opportunity is to make that performance more consistent and commercially effective.
+
+## CHAPTER 04 — THE COMPETITIVE KITCHEN
+
+Create an interactive competitor comparison experience.
+
+Competitors:
+
+- Delizia
+- Cremzy
+- Burgerloaf
+- One Cheese Away
+
+Present competitors as premium restaurant order tickets or editorial comparison panels.
+
+Include editable inputs for:
+
+- Total followers
+- Account age
+- Average annual follower acquisition estimate
+- Average reel views
+- Median reel views
+- Posting frequency
+- Content consistency
+- Engagement metrics where available
+
+Automatically calculate estimated annual follower acquisition:
+
+Current follower count divided by account age in years.
+
+Label this as an estimate, not verified historical annual growth.
+
+Use an illustrative internal benchmark of 6,000–20,000 annual follower acquisitions.
+
+Do not represent this benchmark as an official industry standard.
+
+Create interactive animated comparison charts.
+
+Allow the visitor to switch between available metrics.
+
+Do not invent competitor statistics. Use editable placeholders until verified data is supplied.
+
+Distinguish direct burger-category competitors from broader F&B marketing benchmarks.
+
+Headline:
+
+YOUR COMPETITION ISN'T JUST SELLING FOOD.
+
+THEY'RE WINNING ATTENTION.
+
+## CHAPTER 05 — THE MISSING INGREDIENT
+
+Create a full-screen interactive scratch-to-reveal experience.
+
+Cover the strategic audit with a realistic cheese-colored foil or cheese-inspired surface.
+
+The visitor can scratch away the surface using their mouse or finger.
+
+Use HTML Canvas with genuine pointer interaction.
+
+Include:
+
+- Scratch progress tracking.
+- Subtle scratch particles.
+- Optional scratching sound.
+- Mobile touch support.
+- Automatic completion after sufficient scratching.
+- Reset functionality.
+- Accessible reveal-all button.
+
+Reveal the following improvement opportunities:
+
+- Stronger video hooks.
+- Better storytelling.
+- More consistent video production.
+- Attention-grabbing food content.
+- Stronger conversion-focused campaigns.
+- Recognizable brand personality.
+- Improved content distribution.
+- Potential advertising optimization.
+- Expanded influencer collaboration.
+- Better search visibility.
+- Customer retention opportunities.
+
+Acknowledge the brand's existing strengths:
+
+- Recognizable yellow and black identity.
+- Existing professional food photography.
+- Promotional campaigns.
+- Influencer collaborations.
+- Meal bundles.
+- Existing website ordering promotions.
+- Strong historical reel performances.
+
+Do not unnecessarily criticize or propose complete rebranding.
+
+Position the opportunity as a strategic evolution.
+
+Each revealed opportunity should expand into:
+
+Current challenge → Strategic solution → Customer impact → Business impact → Owner benefit.
+
+## CHAPTER 06 — BUILD YOUR GROWTH BURGER
+
+This must be the signature 3D interactive experience.
+
+Create a realistic, interactive 3D burger configurator.
+
+The visitor assembles a burger by selecting marketing ingredients.
+
+Ingredients:
+
+- Top bun: Brand strategy
+- Lettuce: Community engagement
+- Tomato: Brand personality
+- Cheese: Creative content production
+- Patty: Performance marketing
+- Sauce: Influencer marketing
+- Pickles: Social media distribution
+- Bottom bun: SEO and website infrastructure
+
+Every ingredient must be a separate 3D mesh or model.
+
+Allow the visitor to:
+
+- Add ingredients.
+- Remove ingredients.
+- Drag ingredients into the burger where practical.
+- Rotate the burger.
+- Zoom in and out.
+- View an exploded burger assembly.
+- Reset the burger.
+- Complete the recommended growth recipe.
+
+When an ingredient is selected:
+
+- Animate it flying into position.
+- Play an appropriate subtle sound.
+- Update the strategic explanation.
+- Update the personalized recommendation.
+- Display the business benefit.
+
+Use spring-like motion, natural stacking, realistic material shading and premium lighting.
+
+The burger must not look like stacked colored rectangles.
+
+When all ingredients are selected, animate the completed burger assembling into its final form.
+
+Display:
+
+THE COMPLETE RECIPE FOR GROWTH.
+
+The burger builder is a strategic priority selector, not an automatically binding commercial agreement.
+
+Do not invent individual service prices.
+
+## CHAPTER 07 — MADE TO MAKE YOU HUNGRY
+
+Create a cinematic interactive content production showcase.
+
+Use full-screen editorial layouts, horizontal scrolling and vertical video previews.
+
+Campaign concepts:
+
+THE CHEESE PULL
+
+Extreme close-ups, melting cheese, slow motion, sizzling patties, macro food photography and ASMR sound design.
+
+ONE BITE AWAY
+
+Craving-focused advertisements and strong visual brand recall.
+
+THE CHEESE EXPERIENCE
+
+Customer reactions, lifestyle content, authentic restaurant experiences and social proof.
+
+BEHIND THE BITE
+
+Kitchen storytelling, ingredients, food preparation and product transparency.
+
+THE MIDNIGHT CRAVING
+
+Late-night food campaigns where relevant to actual operating hours.
+
+Create interactive storyboards for each concept.
+
+Allow the visitor to explore:
+
+- Opening hook
+- Shot composition
+- Visual direction
+- Storytelling
+- Sound design
+- Call to action
+- Intended marketing objective
+
+Use real supplied videos where available.
+
+Video cards should play directly within the website.
+
+Implement hover previews on desktop and tap-to-play on mobile.
+
+Do not pretend that animated storyboards are completed client commercials.
+
+Clearly distinguish concept previews from actual portfolio work.
+
+## CHAPTER 08 — GIVE THE BRAND A FACE
+
+Create an interactive brand personality experience.
+
+Explain how a founder, chef, employee or recurring brand representative can humanize One Cheese Away.
+
+Content series:
+
+- Behind the Cheese
+- Meet the Team
+- What Makes Our Burger Different?
+- Customer Takes
+- The Cheese Challenge
+- Founder's Recommendations
+
+Use an editorial video wall with interactive content previews.
+
+Explain the business benefits:
+
+- Increased familiarity.
+- Customer trust.
+- Stronger brand recall.
+- Transparency.
+- Emotional connection.
+- Repeat purchase opportunities.
+
+## CHAPTER 09 — ONE SHOOT. EVERYWHERE.
+
+Create an animated 3D social media distribution network.
+
+Show a central content production hub connected to:
+
+- Instagram
+- Facebook
+- TikTok
+- YouTube Shorts
+
+The confirmed commercial package contains:
+
+- 8 monthly original reels
+- 12 monthly static posts
+- 20 total original monthly content deliverables
+
+Show how 8 original reels can generate up to 32 video placements across four platforms, subject to content suitability.
+
+Explain platform-specific adaptation, scheduling, captions, relevant hashtags, searchable keywords, publishing and community management.
+
+Do not claim that Meta mandates a specific monthly reel count.
+
+Use animated platform transitions and interactive phone mockups.
+
+## CHAPTER 10 — FROM SCROLL TO STORE
+
+Create a cinematic interactive customer acquisition journey.
+
+Visualize:
+
+DISCOVER → CRAVE → TRUST → VISIT OR ORDER → RETURN
+
+Create an animated journey through:
+
+- Social media discovery.
+- Food content.
+- Brand consideration.
+- Promotional offers.
+- Website ordering.
+- Restaurant visits.
+- Customer reviews.
+- Repeat purchases.
+
+Use scroll-controlled camera movements or an interactive visual pathway.
+
+Each stage should explain what Rex Media will improve and how it benefits the restaurant.
+
+## CHAPTER 11 — EVERY RUPEE SHOULD HAVE A PURPOSE
+
+Create a premium performance marketing section.
+
+Explain the difference between randomly boosting posts and strategically managing advertising campaigns.
+
+Include:
+
+- Advertising account audit.
+- Campaign restructuring.
+- Audience research.
+- Local geographical targeting.
+- Creative A/B testing.
+- Budget optimization.
+- Conversion tracking.
+- Meta Pixel and Conversions API where supported.
+- Remarketing.
+- Offer testing.
+- Ongoing campaign optimization.
+- Profitability-focused reporting.
+
+Create an interactive marketing funnel:
+
+Awareness → Consideration → Conversion → Retention.
+
+Each stage should be clickable and reveal its objectives, activities and commercial benefits.
+
+Do not claim existing campaigns are poorly optimized without access to the advertising account.
+
+Do not claim that Meta algorithms require six months to recover.
+
+Present six months as a proposed strategic optimization period.
+
+## CHAPTER 12 — THE BUSINESS GROWTH SIMULATOR
+
+Create a functional, interactive revenue simulator.
+
+Design it as a premium restaurant cash register or custom business control panel.
+
+Inputs:
+
+- Additional daily orders
+- Average order value in PKR
+- Operating days per month
+- Monthly marketing investment
+- Contribution margin percentage
+
+Calculate in real time:
+
+Additional monthly orders = Additional daily orders × operating days.
+
+Potential additional monthly sales = Additional daily orders × average order value × operating days.
+
+Revenue-to-marketing-investment ratio = Potential additional monthly sales divided by marketing investment.
+
+Estimated contribution after marketing = Potential additional monthly sales × contribution margin minus marketing investment.
+
+Create a second advertising-specific calculator with:
+
+- Monthly ad spend
+- Average order value
+- Cost per acquired order
+- Contribution margin
+- Monthly agency fee
+
+Calculate:
+
+- Estimated acquired orders.
+- Estimated attributed revenue.
+- Illustrative ROAS.
+- Break-even cost per acquired order before fixed costs.
+- Contribution after advertising and agency fees.
+
+Handle zero values, invalid inputs and negative results correctly.
+
+Animate the outputs using smooth number transitions.
+
+Display a clear disclaimer:
+
+These calculations are illustrative scenarios, not guaranteed revenue, profit or campaign performance.
+
+## CHAPTER 13 — BE THE ANSWER WHEN CUSTOMERS ARE HUNGRY
+
+Create an immersive search discovery experience.
+
+Animate search queries:
+
+Best burgers near Maskan.
+
+Best cheeseburgers in Gulshan.
+
+Burger restaurants near me.
+
+Recommend a burger restaurant in Karachi.
+
+Show discovery channels:
+
+- Google Search
+- Google Maps
+- AI-powered search platforms
+
+Include:
+
+- Traditional SEO
+- Local SEO
+- GEO
+- AI Search Optimization
+- Google Business Profile optimization
+- Structured data
+- Local keywords
+- Website content optimization
+- Technical SEO
+- Reputation management
+
+Create an interactive visual map of the customer discovery ecosystem.
+
+Explain how improved search visibility can attract customers with existing purchase intent.
+
+Do not guarantee rankings, traffic or AI recommendations.
+
+## CHAPTER 14 — TURN GREAT EXPERIENCES INTO SOCIAL PROOF
+
+Create a realistic 3D restaurant table scene.
+
+Include an interactive branded Google review table card.
+
+Allow the visitor to rotate the table card and inspect the proposed design.
+
+Use a placeholder QR code until the actual review URL is supplied.
+
+Include:
+
+- Genuine customer review acquisition.
+- Review response management.
+- Customer sentiment monitoring.
+- Review QR touchpoints.
+- Restaurant reputation management.
+
+Do not encourage fake reviews or incentives for positive ratings.
+
+Explain how credible reviews can reduce customer hesitation and strengthen trust.
+
+## CHAPTER 15 — YOUR WEBSITE SHOULD SELL
+
+Create a realistic interactive 3D smartphone mockup.
+
+Allow the visitor to rotate the phone and interact with a proposed website experience.
+
+Create a before-and-after comparison slider demonstrating:
+
+- Improved menu accessibility.
+- Faster customer journey.
+- Clear ordering calls to action.
+- Mobile optimization.
+- Better location visibility.
+- Improved content hierarchy.
+
+Include website maintenance, routine updates, technical SEO, analytics, security and backups where supported.
+
+Clearly label any proposed redesign as a concept.
+
+Explain how website improvements reduce purchase friction and operational workload.
+
+## CHAPTER 16 — LET KARACHI TALK ABOUT YOU
+
+Create an interactive micro-influencer campaign experience.
+
+Show a horizontal gallery of local food creator content placeholders.
+
+Explain the proposed collaboration model:
+
+One Cheese Away provides a complimentary dining experience.
+
+Selected creators provide agreed, appropriately disclosed content, stories and exposure.
+
+Include:
+
+- Creator identification.
+- Local audience assessment.
+- Outreach.
+- Collaboration coordination.
+- Deliverable monitoring.
+- Performance evaluation.
+
+Explain how relevant creators can support word-of-mouth marketing, local awareness and social proof.
+
+Do not invent creator endorsements.
+
+## CHAPTER 17 — THE SPECIALS MENU
+
+Create an interactive restaurant menu featuring promotional campaign concepts.
+
+DOUBLE TROUBLE
+
+Two-person meal bundles.
+
+STUDENT SPECIAL
+
+Relevant offers for nearby student communities.
+
+MIDNIGHT CRAVINGS
+
+Demand generation during suitable late-night hours.
+
+THE CHEESE DROP
+
+Limited-time product launches.
+
+Allow visitors to select preferred campaigns.
+
+Update a personalized campaign recommendation based on their choices.
+
+Use realistic food imagery, menu typography and premium promotional concepts.
+
+Explain that offers must be evaluated against food costs, packaging, contribution margins and operational capacity.
+
+## CHAPTER 18 — DON'T JUST WIN CUSTOMERS. KEEP THEM.
+
+Create an interactive customer loyalty experience.
+
+Visualize:
+
+First Visit → Great Experience → Re-engagement → Repeat Purchase → Brand Advocacy.
+
+Include optional strategies:
+
+- Digital loyalty programs.
+- Opt-in WhatsApp marketing.
+- Returning customer offers.
+- Referral programs.
+- Birthday campaigns.
+- Inactive customer re-engagement.
+
+Create an interactive digital loyalty card concept.
+
+Explain customer lifetime value and repeat purchase opportunities.
+
+Clearly identify optional services and external software costs.
+
+## CHAPTER 19 — THE SIX-MONTH GROWTH RECIPE
+
+Create a clickable, cinematic six-stage roadmap.
+
+Month 1: Foundation and audit.
+
+Month 2: Testing and learning.
+
+Month 3: Optimization.
+
+Month 4: Expansion.
+
+Month 5: Customer retention.
+
+Month 6: Performance consolidation.
+
+Use an interactive horizontal timeline on desktop and an accessible vertical timeline on mobile.
+
+Each phase must explain:
+
+- Strategic objective.
+- Activities.
+- Expected improvement areas.
+- Business benefit.
+- Owner benefit.
+
+Do not guarantee specific results or claim this is a mandatory algorithm recovery timeline.
+
+## CHAPTER 20 — A TASTE OF OUR WORK
+
+Create a premium Rex Media portfolio experience.
+
+Use a cinematic gallery with:
+
+- Food photography.
+- Food videography.
+- Commercial advertisements.
+- Vertical reels.
+- Branding projects.
+- Relevant website projects.
+
+Implement functional video playback, fullscreen viewing, captions where available and pause controls.
+
+Use only supplied media.
+
+Do not invent testimonials, case studies, performance results or client relationships.
+
+Distinguish Rex Media's direct client projects from previous professional experience of its team members.
+
+## CHAPTER 21 — THE PERFORMANCE CONTROL ROOM
+
+Create a refined, interactive performance reporting experience.
+
+Include editable metrics for:
+
+- Organic reach
+- Follower acquisition
+- Reel watch time
+- Engagement
+- Website traffic
+- Google Maps interactions
+- Review volume
+- Customer acquisition cost
+- ROAS
+- Attributed revenue
+- Average order value
+- Restaurant footfall
+- Repeat purchase rate
+
+Use custom editorial charts rather than generic dashboard templates.
+
+Do not fabricate baseline figures.
+
+Explain the role of available analytics, POS data, promotional codes and agreed attribution methods.
+
+Main message:
+
+We measure business impact, not just vanity metrics.
+
+## CHAPTER 22 — THE GROWTH MENU
+
+Present the commercial proposal as a premium restaurant menu.
+
+Confirmed quotation:
+
+PKR 200,000 per month.
+
+Monthly deliverables:
+
+- 8 professionally edited reels.
+- 12 static creatives.
+- 20 original monthly content deliverables.
+- One planned monthly production shoot.
+- Food photography and videography.
+- Creative direction.
+- Social media management.
+- Platform-specific publishing.
+- Performance marketing management.
+- SEO, GEO and AI search optimization.
+- Local SEO.
+- Google Business Profile management.
+- Reputation management.
+- Routine website maintenance.
+- Influencer outreach and coordination.
+- Promotional strategy.
+- Performance reporting.
+
+Detailed service scope remains subject to mutual agreement.
+
+Paid advertising budget is separate.
+
+Clearly exclude:
+
+- Advertising expenditure.
+- Paid influencer fees.
+- Complimentary meals.
+- Additional production shoots.
+- Major website redevelopment.
+- Third-party software subscriptions.
+
+Do not silently alter the confirmed quotation.
+
+Create expandable service descriptions.
+
+Every service must explain:
+
+1. What problem it solves.
+2. What Rex Media will do.
+3. Why the service matters.
+4. How it improves the customer experience.
+5. How it can support profitability.
+6. How it reduces the owner's workload.
+7. How it provides greater operational peace of mind.
+
+Create a package customization interface for optional requirements.
+
+Only calculate additional prices if actual configured prices are supplied.
+
+Otherwise display "Custom quotation required."
+
+Do not automatically change the agreed PKR 200,000 base retainer.
+
+## CHAPTER 23 — ORDER YOUR GROWTH
+
+Create a final interactive restaurant checkout-inspired experience.
+
+Display a summary of:
+
+- Selected strategic priorities.
+- Preferred campaign concepts.
+- Monthly deliverables.
+- Monthly investment.
+- Optional requirements.
+- Advertising budget exclusion.
+
+Allow the visitor to download a personalized proposal summary.
+
+Include functional buttons:
+
+- Let's Discuss Your Growth.
+- Request a Meeting.
+- Email Rex Media.
+- Visit Rex Media.
+- Download Proposal Summary.
+
+Use hello@rexmedia.ae as the general email contact.
+
+Use configurable WhatsApp and meeting-booking URLs. Do not invent a phone number or booking link.
+
+When the visitor expresses interest:
+
+- Animate a premium order ticket being printed.
+- Display a personalized thank-you message.
+- Play a subtle confirmation sound.
+- Trigger a restrained celebratory animation.
+
+Do not represent an interest button as a legally binding agreement.
+
+Do not claim that an inquiry has been transmitted unless the actual contact action succeeds.
+
+## CHAPTER 24 — THE FINAL CINEMATIC
+
+Create an unforgettable closing sequence.
+
+Show the original Rex Media dinosaur silhouette entering the scene.
+
+Animate the dinosaur without changing its original proportions or shape.
+
+Use a silhouette-based movement or original-logo-preserving animation.
+
+Reveal:
+
+LET'S MAKE ONE CHEESE AWAY IMPOSSIBLE TO IGNORE.
+
+Then:
+
+More than content.
+
+More than advertising.
+
+A complete strategy designed to build desire, drive demand and support sustainable business growth.
+
+Finish with:
+
+REX MEDIA
+
+Strategy. Creativity. Digital Growth.
+
+# GLOBAL INTERACTION SYSTEM
+
+## 6. Cinematic Motion
+
+Implement:
+
+- Scroll-controlled 3D camera movement.
+- Scroll-triggered animations.
+- Smooth scrolling.
+- Layered parallax.
+- Text masking and reveal animations.
+- Horizontal storytelling sections.
+- Animated typography.
+- Image masking transitions.
+- Animated statistics.
+- Magnetic buttons.
+- Perspective hover effects.
+- Interactive object rotation.
+- Drag-and-drop interactions.
+- Spring-based motion.
+- Custom page transitions.
+- Subtle environmental particles.
+- Smooth scene-to-scene transitions.
+
+Use animations to communicate information, not merely decorate the website.
+
+Avoid hijacking scrolling or trapping the visitor inside animations.
+
+Provide chapter navigation and skip controls.
+
+## 7. Sound Design
+
+Create a centralized sound manager using the Web Audio API and supplied audio assets.
+
+Implement optional sound effects for:
+
+- Opening cardboard packaging.
+- Paper unfolding.
+- Receipt printing.
+- Scratch card interaction.
+- Ingredient placement.
+- Grill sizzling.
+- Subtle cheese-inspired movement.
+- Button confirmation.
+- Chapter transitions.
+- Proposal completion.
+- Dinosaur Easter egg.
+
+Use original procedural sound effects where suitable.
+
+Use supplied or appropriately licensed audio for realistic sound effects and music.
+
+Do not autoplay audio before user interaction.
+
+At the opening, provide:
+
+Experience with sound.
+
+Experience silently.
+
+Include persistent controls for:
+
+- Mute/unmute.
+- Sound effects volume.
+- Background music volume.
+- Pause background music.
+
+Remember preferences locally.
+
+Background music should be subtle, cinematic and optional.
+
+Avoid repetitive, irritating or excessively loud effects.
+
+## 8. Custom Cursor
+
+Create a custom desktop cursor system.
+
+Default cursor: minimal circular indicator.
+
+Interactive states:
+
+- OPEN
+- DRAG
+- SCRATCH
+- EXPLORE
+- PLAY
+- ROTATE
+- DISCOVER
+
+The cursor should adapt to the active interaction.
+
+Disable custom cursor behavior on touch devices.
+
+Maintain keyboard accessibility and a reliable standard cursor fallback.
+
+## 9. Easter Eggs and Delightful Quirks
+
+Implement hidden interactive surprises that reward exploration.
+
+Examples:
+
+- Clicking the Rex Media dinosaur three times triggers a short playful animation.
+- A hidden cheese slice unlocks a secret marketing insight.
+- Clicking the receipt printer reveals an additional strategic recommendation.
+- Completing the growth burger unlocks a special message.
+- A hidden kitchen ticket displays a humorous brand-specific message.
+- An interactive cheese pull stretches when dragged.
+- A small animated order bell responds to clicks.
+- A secret message appears when all major chapters have been explored.
+
+Include a subtle optional discovery indicator.
+
+Do not make discovering Easter eggs mandatory to access essential proposal information.
+
+Keep humor tasteful, professional and brand-relevant.
+
+## 10. Navigation and Progress
+
+Create a compact sticky chapter navigation system.
+
+Include:
+
+- Reading progress.
+- Chapter numbers.
+- Current chapter title.
+- Sound controls.
+- Quick access to investment.
+- Quick access to contact.
+- Restart experience.
+- Skip cinematic intro.
+
+Allow visitors to revisit chapters without resetting their selections.
+
+Persist selected strategic priorities and campaign preferences locally.
+
+## 11. Responsive Experience
+
+Desktop should deliver the complete immersive cinematic experience.
+
+Mobile must remain equally intentional and polished.
+
+Implement:
+
+- Touch-based object rotation.
+- Touch scratch cards.
+- Tap-to-play video previews.
+- Mobile-friendly burger builder.
+- Simplified 3D scenes.
+- Optimized textures.
+- Adaptive animation complexity.
+- Accessible navigation.
+- Responsive typography.
+- No accidental horizontal overflow.
+- Large touch targets.
+
+Do not simply shrink the desktop experience onto mobile.
+
+## 12. Performance Optimization
+
+Prioritize real-world loading performance.
+
+Implement:
+
+- Lazy-loaded chapters.
+- Lazy-loaded 3D scenes.
+- Optimized GLB/GLTF assets.
+- Compressed textures where supported.
+- Adaptive device pixel ratio.
+- Limited real-time shadows.
+- Efficient geometry.
+- Suspense and loading fallbacks.
+- Video poster images.
+- Optimized image formats.
+- On-demand rendering where appropriate.
+- Disposal of unused Three.js resources.
+- Pause offscreen animations.
+- Pause offscreen video playback.
+
+Avoid rendering every 3D scene simultaneously.
+
+Use lower-complexity effects on weaker devices.
+
+Provide a fallback experience when WebGL is unavailable.
+
+Respect prefers-reduced-motion settings.
+
+The proposal must remain usable even when 3D effects, sound or advanced animations are disabled.
+
+## 13. Accessibility
+
+Implement:
+
+- Keyboard navigation.
+- Accessible labels.
+- Visible focus states.
+- Sufficient text contrast.
+- Semantic HTML.
+- Reduced-motion support.
+- Alternative buttons for drag and scratch interactions.
+- Video playback controls.
+- Meaningful image descriptions.
+- Sound-off mode.
+
+Ensure that essential information is not available exclusively through a visual or audio interaction.
+
+## 14. Analytics and Privacy
+
+Create an optional analytics integration interface for:
+
+- Proposal visits.
+- Chapter engagement.
+- Burger ingredient selections.
+- Calculator interactions.
+- Portfolio views.
+- Contact clicks.
+- Proposal summary downloads.
+
+Keep tracking disabled by default until appropriately configured.
+
+Do not implement invasive fingerprinting or hidden personal data collection.
+
+Include noindex and nofollow directives.
+
+Clearly document that these directives do not provide confidentiality.
+
+If confidential access is required, recommend actual hosting-level authentication rather than pretending a frontend JavaScript password is secure.
+
+## 15. Asset Management
+
+Create a clear asset manifest.
+
+Use folders for:
+
+- Original logos.
+- Client photography.
+- Food imagery.
+- Portfolio videos.
+- 3D models.
+- Textures.
+- Audio.
+- Fonts.
+
+If supplied assets are unavailable, create tasteful procedural placeholders and label them as replaceable.
+
+Do not reference nonexistent files or broken external URLs.
+
+Do not fabricate original brand assets.
+
+Do not use generic AI-generated imagery when actual supplied brand photography is available.
+
+# FINAL DEVELOPMENT INSTRUCTIONS
+
+Build the actual website now.
+
+Do not stop after generating the hero section.
+
+Do not replace functional 3D interactions with static screenshots.
+
+Do not create buttons that do nothing.
+
+Do not omit the marketing strategy in favor of visual effects.
+
+The website must balance cinematic creativity with clear commercial reasoning.
+
+Every chapter should make the client understand:
+
+- What their business opportunity is.
+- Why it matters.
+- What Rex Media will do.
+- How the customer experience improves.
+- How the business may become more profitable.
+- How the owner's operational workload decreases.
+
+Implement all interactions using real code.
+
+Test:
+
+- Navigation.
+- 3D object controls.
+- Packaging animation.
+- Scratch card.
+- Burger builder.
+- Competitor calculations.
+- Revenue calculators.
+- Audio controls.
+- Video playback.
+- Campaign selection.
+- Proposal summary download.
+- Contact buttons.
+- Responsive layouts.
+- Reduced-motion mode.
+- WebGL fallback.
+- Production build.
+
+Fix all compilation errors, runtime errors, broken asset references and nonfunctional controls.
+
+Provide a complete working application, not disconnected code snippets.
+
+Include clear instructions for:
+
+- Running locally.
+- Replacing images and videos.
+- Editing client configuration.
+- Updating pricing.
+- Adding new client proposals.
+- Building for production.
+- Deploying without paid website-builder subscriptions.
+- Connecting pitch.rexmedia.ae without modifying the existing main website or email DNS records.
+
+The finished experience should make a restaurant owner feel that Rex Media has already demonstrated exceptional creativity, technical expertise and commercial understanding before the partnership has even begun.
+
+The final product should feel exclusive, cinematic, handcrafted, interactive, technically impressive and unforgettable.
+
+Make this a website that clients want to explore, not merely read.
+
+
+Act as a senior Awwwards creative director and critically review the entire existing application.
+
+The current website must not look like a generic AI-generated website.
+
+Remove repetitive card layouts, unnecessary rounded corners, generic gradients, excessive badges, predictable section structures and conventional SaaS styling.
+
+Rebuild the visual hierarchy using bold editorial typography, asymmetrical layouts, full-bleed compositions, realistic physical textures, cinematic food photography and custom interactions.
+
+Give each chapter a distinctive composition.
+
+Improve typography, spacing, lighting, animation timing, visual consistency and art direction.
+
+Preserve every existing functional interaction, business calculation, marketing strategy and commercial detail.
+
+Do not merely describe improvements. Implement them directly in the existing application.
+
+Audit every existing 3D scene and upgrade its visual quality.
+
+Improve physically based materials, realistic geometry, lighting, contact shadows, environmental reflections, camera movements and object proportions.
+
+The takeaway box must resemble actual branded cardboard packaging.
+
+The burger must resemble a real premium cheeseburger, not a stack of primitive geometric shapes.
+
+Improve the ingredient assembly animation, exploded burger view, packaging lid interaction, receipt printer and interactive smartphone mockup.
+
+Use supplied GLB or GLTF assets where available.
+
+Optimize all scenes for desktop and mobile.
+
+Add graceful fallbacks for devices without sufficient WebGL performance.
+
+Preserve all existing website content and functionality.
+
+
+Implement a complete centralized sound design and micro-interaction system throughout the existing website.
+
+Add subtle, synchronized audio feedback to packaging opening, paper movement, receipt printing, scratching, ingredient placement, button confirmations and Easter eggs.
+
+Add optional cinematic background music using supplied or appropriately licensed audio.
+
+Implement persistent mute controls, independent volume controls and local preference storage.
+
+Respect browser autoplay restrictions.
+
+Improve magnetic buttons, custom cursor states, hover physics, drag interactions, tactile feedback, chapter transitions and object animation timing.
+
+Every sound and animation should feel intentional, premium and synchronized with the interaction.
+
+Do not introduce annoying repetitive sounds or excessive decorative motion.
+
+Perform a complete functional and technical audit of the existing application.
+
+Do not add new features until all existing features work correctly.
+
+Test every button, navigation item, 3D control, scratch card, calculator, ingredient selector, campaign selector, video player, audio control, summary download and contact action.
+
+Check mobile touch interactions, keyboard accessibility, reduced-motion settings, WebGL fallback and responsive breakpoints.
+
+Identify and fix compilation errors, runtime errors, broken imports, missing assets, incorrect calculations, animation conflicts, memory leaks and horizontal overflow.
+
+Run the production build and resolve all errors.
+
+Ensure that the application does not require a paid API, backend or website-builder subscription.
+
+Deliver a clean, deployable application with complete source files and documentation.

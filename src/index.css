@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Antonio", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-rex-teal: #004643;
+  --color-rex-ivory: #F0EDE5;
+  --color-rex-black: #000000;
+
+  --color-oca-yellow: #FFCA28;
+  --color-oca-orange: #FF9F1C;
+  --color-oca-charcoal: #121212;
+  --color-oca-cream: #FFF4DE;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: auto;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  section[id^="ch-"], footer[id^="ch-"] {
+    scroll-margin-top: 72px;
+  }
+}
+
+/* Tactile paper & serrated receipt edge textures */
+.receipt-serrated-top {
+  background-image: linear-gradient(135deg, #F0EDE5 50%, transparent 50%),
+    linear-gradient(225deg, #F0EDE5 50%, transparent 50%);
+  background-position: top left;
+  background-size: 14px 14px;
+  background-repeat: repeat-x;
+}
+
+.receipt-serrated-bottom {
+  background-image: linear-gradient(45deg, transparent 50%, #F0EDE5 50%),
+    linear-gradient(315deg, transparent 50%, #F0EDE5 50%);
+  background-position: bottom left;
+  background-size: 14px 14px;
+  background-repeat: repeat-x;
+}
+
+.editorial-grid-lines {
+  background-image:
+    linear-gradient(to right, rgba(240, 237, 229, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(240, 237, 229, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.editorial-grid-lines-dark {
+  background-image:
+    linear-gradient(to right, rgba(18, 18, 18, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(18, 18, 18, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Custom cursor hiding only on large fine-pointer desktop with hover support */
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  body.rex-custom-cursor-active,
+  body.rex-custom-cursor-active a,
+  body.rex-custom-cursor-active button,
+  body.rex-custom-cursor-active [role="button"] {
+    cursor: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  header,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #121212 !important;
+  }
+
+  section,
+  footer {
+    break-inside: avoid-page;
+    page-break-inside: avoid;
+  }
+}
